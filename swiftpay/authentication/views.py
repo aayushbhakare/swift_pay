@@ -129,6 +129,17 @@ def register_view(request):
     }, status=status.HTTP_201_CREATED)
 
 class MerchantTokenObtainPairSerializer(TokenObtainPairSerializer):
+    def to_internal_value(self, data):
+        if isinstance(data, dict) and not data.get('username') and data.get('email'):
+            data = data.copy()
+            email = str(data['email']).strip()
+            if User.objects.filter(username=email).exists():
+                data['username'] = email
+            else:
+                matched = User.objects.filter(email__iexact=email).values_list('username', flat=True).first()
+                data['username'] = matched or email
+        return super().to_internal_value(data)
+
     def validate(self, attrs):
         data = super().validate(attrs)
         merchant = getattr(self.user, 'merchant', None)

@@ -21,14 +21,15 @@ const SwiftPayAPI = {
             ...options.headers,
         };
         const res = await fetch(`${this.BASE_URL}${endpoint}`, { ...options, headers });
-        if (res.status === 401) {
+        const isPublicAuth = ['/auth/login/', '/auth/google/', '/auth/register/'].includes(endpoint);
+        if (res.status === 401 && !isPublicAuth) {
             this.clearToken();
             window.location.href = 'landingpage.html';
             throw new Error('UNAUTHORIZED');
         }
         if (!res.ok) {
             const body = await res.json().catch(() => ({}));
-            throw new Error(body.error || `Request failed (${res.status})`);
+            throw new Error(body.error || body.detail || `Request failed (${res.status})`);
         }
         if (options.responseType === 'blob') return res.blob();
         if (options.responseType === 'text') return res.text();
