@@ -1,7 +1,7 @@
 
 const API_ORIGIN = ['127.0.0.1', 'localhost'].includes(window.location.hostname)
     ? ''
-    : ''; // Set your Render backend URL after deploying, e.g. 'https://swiftpay-api.onrender.com'
+    : 'https://swiftpay-2hae.onrender.com';
 
 const SwiftPayAPI = {
     BASE_URL: `${API_ORIGIN}/api/v1`,
