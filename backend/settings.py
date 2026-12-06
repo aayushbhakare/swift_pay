@@ -24,7 +24,9 @@ DEBUG = os.getenv('DEBUG', 'False').lower() in ('true', '1', 't')
 
 
 
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '*').split(',')
+ALLOWED_HOSTS = [h.strip() for h in os.getenv('ALLOWED_HOSTS', '*').split(',') if h.strip()]
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 
@@ -121,25 +123,35 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 
 
 
-DATABASES = {
+DATABASE_URL = os.getenv('DATABASE_URL')
 
-    'default': {
+if DATABASE_URL:
+    from urllib.parse import parse_qs, unquote, urlparse
 
+    db_url = urlparse(DATABASE_URL)
+    query_params = parse_qs(db_url.query)
+    db_config = {
         'ENGINE': 'django.db.backends.postgresql',
-
-        'NAME': os.getenv('DB_NAME', 'swiftpay_db'),
-
-        'USER': os.getenv('DB_USER', 'postgres'),
-
-        'PASSWORD': os.getenv('DB_PASSWORD', 'postgres'),
-
-        'HOST': os.getenv('DB_HOST', '127.0.0.1'),
-
-        'PORT': os.getenv('DB_PORT', '5432'),
-
+        'NAME': db_url.path.lstrip('/'),
+        'USER': unquote(db_url.username or ''),
+        'PASSWORD': unquote(db_url.password or ''),
+        'HOST': db_url.hostname or '127.0.0.1',
+        'PORT': str(db_url.port or 5432),
     }
-
-}
+    if 'sslmode' in query_params:
+        db_config['OPTIONS'] = {'sslmode': query_params['sslmode'][0]}
+    DATABASES = {'default': db_config}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.getenv('DB_NAME', 'swiftpay_db'),
+            'USER': os.getenv('DB_USER', 'postgres'),
+            'PASSWORD': os.getenv('DB_PASSWORD', 'postgres'),
+            'HOST': os.getenv('DB_HOST', '127.0.0.1'),
+            'PORT': os.getenv('DB_PORT', '5432'),
+        }
+    }
 
 
 
@@ -222,6 +234,7 @@ RATE_LIMIT_BURST_CAPACITY = 10
 CORS_ALLOW_ALL_ORIGINS = False
 CORS_ALLOWED_ORIGINS = [origin.strip() for origin in os.getenv('CORS_ALLOWED_ORIGINS', 'http://localhost:8000').split(',') if origin.strip()]
 CORS_ALLOW_HEADERS = ['*']
+CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if origin.strip()]
 
 
 

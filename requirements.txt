@@ -10,3 +10,4 @@ requests>=2.31.0
 python-dotenv>=1.0.0
 twilio>=9.11.0
 django-filter>=23.5
+gunicorn>=21.2.0
