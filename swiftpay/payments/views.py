@@ -8,7 +8,7 @@ from django.db import transaction
 from swiftpay.merchants.models import Merchant
 from swiftpay.payments.models import Payment
 from swiftpay.payments.serializers import PaymentCreateSerializer, PaymentDetailSerializer
-from swiftpay.payments.services import process_payment_creation, process_payment_capture
+from swiftpay.payments.services import process_payment_capture, process_payment_creation, process_payment_settle
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404
 
@@ -80,11 +80,7 @@ class PaymentListCreateAPIView(generics.ListCreateAPIView):
         return Response(PaymentDetailSerializer(payment).data, status=status.HTTP_201_CREATED)
 
 
-@api_view(['POST'])
-@authentication_classes([JWTAuthentication, APIKeyAuthentication])
-@permission_classes([IsAuthenticated])
-
-def capture_payment(request, payment_id):
+def _transition_merchant_payment(request, payment_id, transition_fn):
     try:
         merchant = getattr(request, 'merchant', request.user.merchant)
     except Merchant.DoesNotExist:
@@ -93,10 +89,25 @@ def capture_payment(request, payment_id):
     payment = get_object_or_404(Payment, id=payment_id, merchant=merchant)
 
     try:
-        updated_payment = process_payment_capture(payment)
+        updated_payment = transition_fn(payment)
         return Response(PaymentDetailSerializer(updated_payment).data, status=status.HTTP_200_OK)
     except ValueError as e:
         return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['POST'])
+@authentication_classes([JWTAuthentication, APIKeyAuthentication])
+@permission_classes([IsAuthenticated])
+def capture_payment(request, payment_id):
+    return _transition_merchant_payment(request, payment_id, process_payment_capture)
+
+
+@api_view(['POST'])
+@authentication_classes([JWTAuthentication, APIKeyAuthentication])
+@permission_classes([IsAuthenticated])
+def settle_payment(request, payment_id):
+    """Settle a captured payment for the authenticated merchant."""
+    return _transition_merchant_payment(request, payment_id, process_payment_settle)
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])

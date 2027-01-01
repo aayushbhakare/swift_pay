@@ -9,6 +9,30 @@ import uuid
 def _resolve_webhook_url(merchant: Merchant, payment_webhook_url: str = None) -> str:
     return payment_webhook_url or merchant.webhook_url or "https://webhook.site/mock-endpoint"
 
+
+def _enqueue_payment_webhook(payment: Payment, event_type: str, **extra_payload) -> None:
+    target_url = _resolve_webhook_url(payment.merchant, payment.webhook_url)
+    outbox_id = uuid.uuid4()
+    payload = {
+        "event_id": str(outbox_id),
+        "event": event_type,
+        "payment_id": str(payment.id),
+        "amount": str(payment.amount),
+        "currency": payment.currency,
+        "status": payment.status,
+        **extra_payload,
+    }
+    WebhookOutbox.objects.create(
+        id=outbox_id,
+        merchant=payment.merchant,
+        event_type=event_type,
+        target_url=target_url,
+        payload=payload,
+        status=OutboxStatus.PENDING,
+    )
+    transaction.on_commit(lambda oid=outbox_id: dispatch_webhook_outbox(oid))
+
+
 def process_payment_creation(
     merchant: Merchant,
     amount: Decimal,
@@ -38,25 +62,7 @@ def process_payment_creation(
             balance.pending_balance += amount
             balance.save()
 
-            target_url = _resolve_webhook_url(merchant, payment.webhook_url)
-            outbox_id = uuid.uuid4()
-            WebhookOutbox.objects.create(
-                id=outbox_id,
-                merchant=merchant,
-                event_type="payment.initiated",
-                target_url=target_url,
-                payload={
-                    "event_id": str(outbox_id),
-                    "event": "payment.initiated",
-                    "payment_id": str(payment.id),
-                    "amount": str(payment.amount),
-                    "currency": payment.currency,
-                    "status": payment.status
-                },
-                status=OutboxStatus.PENDING
-            )
-            transaction.on_commit(lambda oid=outbox_id: dispatch_webhook_outbox(oid))
-
+            _enqueue_payment_webhook(payment, "payment.initiated")
             return payment
     except IntegrityError:
         if idempotency_key:
@@ -81,25 +87,21 @@ def process_payment_capture(payment: Payment):
         balance.available_balance += payment.amount
         balance.save()
         
-        target_url = _resolve_webhook_url(payment.merchant, locked_payment.webhook_url)
-        outbox_id = uuid.uuid4()
-        outbox_item = WebhookOutbox.objects.create(
-            id=outbox_id,
-            merchant=payment.merchant,
-            event_type="payment.captured",
-            target_url=target_url,
-            payload={
-                "event_id": str(outbox_id),
-                "event": "payment.captured",
-                "payment_id": str(payment.id),
-                "amount": str(payment.amount),
-                "currency": payment.currency,
-                "status": payment.status
-            },
-            status=OutboxStatus.PENDING
-        )
-        transaction.on_commit(lambda oid=outbox_id: dispatch_webhook_outbox(oid))
+        _enqueue_payment_webhook(locked_payment, "payment.captured")
+        return payment
 
+def process_payment_settle(payment: Payment):
+    """Transition a captured payment to settled and emit payment.settled webhook."""
+    with transaction.atomic():
+        locked_payment = Payment.objects.select_for_update().get(id=payment.id)
+        if locked_payment.status != PaymentStatus.CAPTURED:
+            raise ValueError(f"Payment cannot be settled from status {locked_payment.status}")
+
+        locked_payment.status = PaymentStatus.SETTLED
+        locked_payment.save()
+        payment.status = PaymentStatus.SETTLED
+
+        _enqueue_payment_webhook(locked_payment, "payment.settled")
         return payment
 
 def process_payment_fail(payment: Payment, reason: str = "Failed"):
@@ -117,24 +119,5 @@ def process_payment_fail(payment: Payment, reason: str = "Failed"):
         balance.pending_balance -= payment.amount
         balance.save()
         
-        target_url = _resolve_webhook_url(payment.merchant, locked_payment.webhook_url)
-        outbox_id = uuid.uuid4()
-        outbox_item = WebhookOutbox.objects.create(
-            id=outbox_id,
-            merchant=payment.merchant,
-            event_type="payment.failed",
-            target_url=target_url,
-            payload={
-                "event_id": str(outbox_id),
-                "event": "payment.failed",
-                "payment_id": str(payment.id),
-                "amount": str(payment.amount),
-                "currency": payment.currency,
-                "status": payment.status,
-                "reason": reason
-            },
-            status=OutboxStatus.PENDING
-        )
-        transaction.on_commit(lambda oid=outbox_id: dispatch_webhook_outbox(oid))
-
+        _enqueue_payment_webhook(locked_payment, "payment.failed", reason=reason)
         return payment

@@ -267,3 +267,52 @@ def test_webhook_signing_diagnostics_and_retry(monkeypatch, settings, api_client
         HTTP_AUTHORIZATION=f'Bearer {other_access}',
     )
     assert iso_resp.status_code == 404
+
+
+@pytest.mark.django_db
+def test_settle_payment_endpoint_transitions_captured_and_enqueues_webhook(api_client, merchant_with_api_key):
+    from rest_framework_simplejwt.tokens import RefreshToken
+    from swiftpay.payments.services import process_payment_capture, process_payment_creation
+
+    merchant, _, _ = merchant_with_api_key
+    payment = process_payment_creation(merchant=merchant, amount=Decimal('59000.00'), currency='INR')
+    process_payment_capture(payment)
+
+    access = str(RefreshToken.for_user(merchant.user).access_token)
+    settle_resp = api_client.post(
+        f'/api/v1/payments/{payment.id}/settle/',
+        HTTP_AUTHORIZATION=f'Bearer {access}',
+    )
+    assert settle_resp.status_code == 200
+    assert settle_resp.data['status'] == PaymentStatus.SETTLED
+
+    payment.refresh_from_db()
+    assert payment.status == PaymentStatus.SETTLED
+    balance = MerchantBalance.objects.get(merchant=merchant)
+    assert balance.available_balance == Decimal('59000.00')
+    assert balance.pending_balance == Decimal('0.00')
+    assert WebhookOutbox.objects.filter(merchant=merchant, event_type='payment.settled').exists()
+
+    # Re-settling or settling non-captured payment fails with 400
+    second_resp = api_client.post(
+        f'/api/v1/payments/{payment.id}/settle/',
+        HTTP_AUTHORIZATION=f'Bearer {access}',
+    )
+    assert second_resp.status_code == 400
+
+    initiated = process_payment_creation(merchant=merchant, amount=Decimal('100.00'), currency='INR')
+    bad_state_resp = api_client.post(
+        f'/api/v1/payments/{initiated.id}/settle/',
+        HTTP_AUTHORIZATION=f'Bearer {access}',
+    )
+    assert bad_state_resp.status_code == 400
+
+    # Cross-merchant isolation returns 404
+    other_user = User.objects.create_user(username='other_settle@example.com', email='other_settle@example.com', password='Password123!')
+    Merchant.objects.create(user=other_user, name='Other Merchant')
+    other_access = str(RefreshToken.for_user(other_user).access_token)
+    iso_resp = api_client.post(
+        f'/api/v1/payments/{payment.id}/settle/',
+        HTTP_AUTHORIZATION=f'Bearer {other_access}',
+    )
+    assert iso_resp.status_code == 404

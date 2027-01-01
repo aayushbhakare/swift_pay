@@ -100,12 +100,44 @@ class DashboardApp {
     }
 
     handleRowClick(e) {
+        const settleBtn = e.target.closest('button[data-settle-payment-id]');
+        if (settleBtn) {
+            e.stopPropagation();
+            this.settlePayment(settleBtn.dataset.settlePaymentId, settleBtn);
+            return;
+        }
+
         const row = e.target.closest('tr[data-payment-id]');
         if (!row) return;
 
         const paymentId = row.dataset.paymentId;
         DashboardState.toggleRow(paymentId);
         this.renderPayments();
+    }
+
+    async settlePayment(paymentId, triggerBtn) {
+        if (!paymentId) return;
+        const buttons = this.dom.tbody
+            ? Array.from(this.dom.tbody.querySelectorAll(`button[data-settle-payment-id="${paymentId}"]`))
+            : [];
+        buttons.forEach((btn) => { btn.disabled = true; });
+        if (triggerBtn) triggerBtn.textContent = 'Settling...';
+
+        try {
+            const updated = await SwiftPayAPI.request(`/payments/${paymentId}/settle/`, {
+                method: 'POST'
+            });
+            const state = DashboardState.get();
+            state.payments = state.payments.map((p) => (p.id === paymentId ? updated : p));
+            this.renderPayments();
+            Components.showToast('Payment settled successfully', 'success');
+            this.loadBalance();
+            this.loadWebhookSummary();
+        } catch (err) {
+            Components.showToast(err.message || 'Failed to settle payment', 'error');
+            buttons.forEach((btn) => { btn.disabled = false; });
+            this.renderPayments();
+        }
     }
 
     async loadPayments() {
