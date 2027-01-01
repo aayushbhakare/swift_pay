@@ -27,7 +27,9 @@ class DashboardApp {
             webhookRateEl: document.getElementById('webhook-rate'),
             webhookStatusBadge: document.getElementById('webhook-status-badge'),
             webhookEndpointDisplay: document.getElementById('webhook-endpoint-display'),
+            webhookSigningStatus: document.getElementById('webhook-signing-status'),
             webhookLastEvent: document.getElementById('webhook-last-event'),
+            retryWebhookBtn: document.getElementById('retry-webhook-btn'),
             volumeChartEl: document.getElementById('volume-chart-container'),
             volumeLabelsEl: document.getElementById('volume-chart-labels'),
             exportBtn: document.getElementById('export-csv-btn'),
@@ -90,6 +92,10 @@ class DashboardApp {
 
         if (this.dom.tbody) {
             this.dom.tbody.addEventListener('click', (e) => this.handleRowClick(e));
+        }
+
+        if (this.dom.retryWebhookBtn) {
+            this.dom.retryWebhookBtn.addEventListener('click', () => this.retryLatestWebhook());
         }
     }
 
@@ -154,6 +160,24 @@ class DashboardApp {
                 }
             }
 
+            if (this.dom.webhookSigningStatus) {
+                const signing = summary.signing || {};
+                if (signing.configured) {
+                    const wsNote = signing.has_outer_whitespace ? ' (trimmed)' : '';
+                    this.dom.webhookSigningStatus.className = 'font-mono-sm text-mono-sm text-on-tertiary-fixed-variant truncate';
+                    this.dom.webhookSigningStatus.textContent = `Active (${signing.source}, ${signing.length} chars${wsNote}, #${signing.fingerprint})`;
+                } else {
+                    this.dom.webhookSigningStatus.className = 'font-mono-sm text-mono-sm text-error font-semibold truncate';
+                    this.dom.webhookSigningStatus.textContent = 'Missing SWIFTPAY_WEBHOOK_SECRET';
+                }
+            }
+
+            const latestFailed = recent.find((item) => item.status === 'FAILED');
+            this.latestFailedWebhookId = latestFailed ? latestFailed.id : null;
+            if (this.dom.retryWebhookBtn) {
+                this.dom.retryWebhookBtn.classList.toggle('hidden', !this.latestFailedWebhookId);
+            }
+
             if (this.dom.webhookLastEvent) {
                 if (!latest) {
                     this.dom.webhookLastEvent.textContent = '—';
@@ -185,6 +209,28 @@ class DashboardApp {
             }
         } catch (err) {
             console.error('Failed to load webhook summary:', err);
+        }
+    }
+
+    async retryLatestWebhook() {
+        if (!this.latestFailedWebhookId || !this.dom.retryWebhookBtn) return;
+        const btn = this.dom.retryWebhookBtn;
+        btn.disabled = true;
+        try {
+            const res = await SwiftPayAPI.request(`/merchants/webhooks/${this.latestFailedWebhookId}/retry/`, {
+                method: 'POST'
+            });
+            if (res.delivered) {
+                Components.showToast('Webhook delivered successfully', 'success');
+            } else {
+                const reason = (res.item && res.item.last_error) ? res.item.last_error : 'Webhook delivery failed';
+                Components.showToast(reason, 'error');
+            }
+            await this.loadWebhookSummary();
+        } catch (err) {
+            Components.showToast(err.message || 'Retry failed', 'error');
+        } finally {
+            btn.disabled = false;
         }
     }
 

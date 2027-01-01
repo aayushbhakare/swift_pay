@@ -33,6 +33,33 @@ def _is_safe_webhook_url(url: str) -> bool:
     return True
 
 
+def _resolve_signing_state(merchant) -> tuple[str, dict]:
+    """Resolve active webhook signing secret and return non-sensitive metadata."""
+    merchant_raw = getattr(merchant, 'webhook_secret', None) or ''
+    env_raw = getattr(settings, 'SWIFTPAY_WEBHOOK_SECRET', '') or ''
+    if merchant_raw.strip():
+        raw, source = merchant_raw, 'merchant'
+    elif env_raw.strip():
+        raw, source = env_raw, 'env'
+    else:
+        raw, source = '', 'none'
+
+    secret = raw.strip()
+    meta = {
+        'configured': bool(secret),
+        'source': source,
+        'length': len(secret),
+        'has_outer_whitespace': raw != secret,
+        'fingerprint': hashlib.sha256(secret.encode('utf-8')).hexdigest()[:8] if secret else None,
+    }
+    return secret, meta
+
+
+def get_webhook_signing_metadata(merchant) -> dict:
+    _, meta = _resolve_signing_state(merchant)
+    return meta
+
+
 def _sign_payload(secret: str, body_bytes: bytes) -> str:
     return hmac.new(secret.encode('utf-8'), body_bytes, hashlib.sha256).hexdigest()
 
@@ -49,7 +76,7 @@ def dispatch_webhook_outbox(outbox_id) -> bool:
         return False
 
     body_bytes = json.dumps(outbox.payload).encode('utf-8')
-    secret = outbox.merchant.webhook_secret or getattr(settings, 'SWIFTPAY_WEBHOOK_SECRET', '')
+    secret, _ = _resolve_signing_state(outbox.merchant)
     headers = {'Content-Type': 'application/json'}
     if secret:
         headers['X-SwiftPay-Signature'] = _sign_payload(secret, body_bytes)

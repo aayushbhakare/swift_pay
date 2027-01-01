@@ -179,11 +179,19 @@
             <span id="webhook-endpoint-display" class="font-mono-sm text-mono-sm text-primary-container truncate">Not configured</span>
           </div>
           <div class="flex items-center justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant shrink-0">Signing Secret</span>
+            <span id="webhook-signing-status" class="font-mono-sm text-mono-sm text-on-surface-variant truncate">Checking...</span>
+          </div>
+          <div class="flex items-center justify-between gap-3 text-body-sm">
             <span class="text-on-surface-variant shrink-0">Last Delivery</span>
             <span id="webhook-last-event" class="font-mono-sm text-mono-sm text-on-surface-variant truncate">—</span>
           </div>
-          <div class="pt-2 border-t border-outline-variant/60 flex justify-end">
-            <a href="account.html" class="font-label-md text-label-md text-secondary hover:underline inline-flex items-center gap-1">
+          <div class="pt-2 border-t border-outline-variant/60 flex items-center justify-between gap-3">
+            <button id="retry-webhook-btn" type="button" class="hidden font-label-md text-label-md text-primary-container hover:underline inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">refresh</span>
+              <span>Retry Latest</span>
+            </button>
+            <a href="account.html" class="font-label-md text-label-md text-secondary hover:underline inline-flex items-center gap-1 ml-auto">
               <span>Configure in Account</span>
               <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>

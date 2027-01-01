@@ -209,3 +209,61 @@ def test_merchant_webhook_summary_endpoint(api_client, merchant_with_api_key):
     assert resp.data['failed'] == 1
     assert resp.data['delivery_rate'] == 50.0
     assert len(resp.data['recent']) == 2
+    assert 'configured' in resp.data['signing']
+
+
+@pytest.mark.django_db
+def test_webhook_signing_diagnostics_and_retry(monkeypatch, settings, api_client, merchant_with_api_key):
+    import hashlib
+    import hmac
+    from types import SimpleNamespace
+    from rest_framework_simplejwt.tokens import RefreshToken
+    from swiftpay.webhooks.models import OutboxStatus
+
+    merchant, _, _ = merchant_with_api_key
+    settings.DEBUG = False
+    settings.SWIFTPAY_WEBHOOK_SECRET = '  trimmed_secret_2027\n'
+
+    outbox = WebhookOutbox.objects.create(
+        merchant=merchant,
+        event_type='payment.captured',
+        target_url='https://example.com/api/webhooks/swiftpay/',
+        payload={'event': 'payment.captured', 'payment_id': 'pay_1', 'amount': '29500.00'},
+        status=OutboxStatus.FAILED,
+        last_error='HTTP 400: Invalid signature',
+    )
+
+    captured = {}
+
+    def fake_post(url, data=None, headers=None, timeout=None):
+        captured['headers'] = headers
+        captured['data'] = data
+        return SimpleNamespace(status_code=200, text='{"status":"ok"}')
+
+    monkeypatch.setattr('swiftpay.webhooks.dispatcher.socket.getaddrinfo', lambda h, p: [(None, None, None, None, ('93.184.216.34', 0))])
+    monkeypatch.setattr('swiftpay.webhooks.dispatcher.requests.post', fake_post)
+
+    access = str(RefreshToken.for_user(merchant.user).access_token)
+    retry_resp = api_client.post(
+        f'/api/v1/merchants/webhooks/{outbox.id}/retry/',
+        HTTP_AUTHORIZATION=f'Bearer {access}',
+    )
+    assert retry_resp.status_code == 200
+    assert retry_resp.data['delivered'] is True
+    assert retry_resp.data['item']['status'] == OutboxStatus.DELIVERED
+    assert retry_resp.data['signing']['configured'] is True
+    assert retry_resp.data['signing']['source'] == 'env'
+    assert retry_resp.data['signing']['has_outer_whitespace'] is True
+    assert retry_resp.data['signing']['length'] == len('trimmed_secret_2027')
+    expected_sig = hmac.new(b'trimmed_secret_2027', captured['data'], hashlib.sha256).hexdigest()
+    assert captured['headers']['X-SwiftPay-Signature'] == expected_sig
+
+    # Another merchant cannot retry this outbox item
+    other_user = User.objects.create_user(username='other@example.com', email='other@example.com', password='Password123!')
+    Merchant.objects.create(user=other_user, name='Other Merchant')
+    other_access = str(RefreshToken.for_user(other_user).access_token)
+    iso_resp = api_client.post(
+        f'/api/v1/merchants/webhooks/{outbox.id}/retry/',
+        HTTP_AUTHORIZATION=f'Bearer {other_access}',
+    )
+    assert iso_resp.status_code == 404
