@@ -7,23 +7,36 @@ document.addEventListener('DOMContentLoaded', () => {
         error: document.getElementById('error-state'),
         errorMessage: document.getElementById('error-message'),
         checkout: document.getElementById('checkout-state'),
+        pending: document.getElementById('state-pending'),
         success: document.getElementById('success-state'),
         declined: document.getElementById('declined-state'),
         merchantName: document.getElementById('merchant-name'),
         amountDisplay: document.getElementById('amount-display'),
+        subtotalDisplay: document.getElementById('subtotal-display'),
+        feeDisplay: document.getElementById('fee-display'),
+        totalDisplay: document.getElementById('total-display'),
         paymentIdDisplay: document.getElementById('payment-id-display'),
+        successSummary: document.getElementById('success-summary'),
+        successPaymentId: document.getElementById('success-payment-id'),
+        declinedSummary: document.getElementById('declined-summary'),
+        declinedPaymentId: document.getElementById('declined-payment-id'),
         btnAccept: document.getElementById('btn-accept'),
-        btnDecline: document.getElementById('btn-decline')
+        btnDecline: document.getElementById('btn-decline'),
     };
 
     if (!paymentId) {
-        showError("No payment ID provided in the URL.");
+        showError('No payment ID provided in the URL.');
         return;
     }
 
-    ui.paymentIdDisplay.textContent = paymentId.split('-')[0] + '...';
+    const shortRef = `pay_${paymentId.split('-')[0]}`;
+    ui.paymentIdDisplay.textContent = shortRef;
+    if (ui.successPaymentId) ui.successPaymentId.textContent = shortRef;
+    if (ui.declinedPaymentId) ui.declinedPaymentId.textContent = shortRef;
 
-    // Fetch Payment Details
+    let formattedAmount = '';
+    let merchantLabel = '';
+
     fetch(`${SwiftPayAPI.BASE_URL}/payments/checkout/${paymentId}/`)
         .then(res => {
             if (!res.ok) throw new Error('Payment not found or already processed.');
@@ -33,38 +46,39 @@ document.addEventListener('DOMContentLoaded', () => {
             if (data.status !== 'INITIATED') {
                 throw new Error(`This payment cannot be processed (Status: ${data.status}).`);
             }
-            ui.merchantName.textContent = data.merchant_name;
-            
-            // Format currency
-            const formatter = new Intl.NumberFormat('en-US', {
+
+            const currency = data.currency || 'INR';
+            const locale = currency === 'INR' ? 'en-IN' : 'en-US';
+            const formatter = new Intl.NumberFormat(locale, {
                 style: 'currency',
-                currency: data.currency || 'USD'
+                currency,
             });
-            ui.amountDisplay.textContent = formatter.format(data.amount);
-            
-            showState(ui.checkout);
+
+            formattedAmount = formatter.format(data.amount);
+            merchantLabel = data.merchant_name;
+
+            ui.merchantName.textContent = merchantLabel;
+            ui.amountDisplay.textContent = formattedAmount;
+            if (ui.subtotalDisplay) ui.subtotalDisplay.textContent = formattedAmount;
+            if (ui.feeDisplay) ui.feeDisplay.textContent = formatter.format(0);
+            if (ui.totalDisplay) ui.totalDisplay.textContent = formattedAmount;
+
+            ui.loading.classList.add('hidden');
+            ui.checkout.classList.remove('hidden');
         })
         .catch(err => {
             showError(err.message);
         });
 
-    // Accept & Pay Action
-    ui.btnAccept.addEventListener('click', () => {
-        processAction('capture', ui.btnAccept);
-    });
-
-    // Decline Action
-    ui.btnDecline.addEventListener('click', () => {
-        processAction('fail', ui.btnDecline);
-    });
+    ui.btnAccept.addEventListener('click', () => processAction('capture', ui.btnAccept));
+    ui.btnDecline.addEventListener('click', () => processAction('fail', ui.btnDecline));
 
     function processAction(action, btnElement) {
-        // Disable buttons
         ui.btnAccept.disabled = true;
         ui.btnDecline.disabled = true;
-        const originalText = btnElement.innerHTML;
-        btnElement.innerHTML = `<div class="animate-spin rounded-full h-5 w-5 border-b-2 border-current mx-auto"></div>`;
-        
+        const originalHtml = btnElement.innerHTML;
+        btnElement.innerHTML = `<div class="animate-spin rounded-full h-5 w-5 border-2 border-current border-t-transparent mx-auto"></div>`;
+
         fetch(`${SwiftPayAPI.BASE_URL}/payments/checkout/${paymentId}/process/`, {
             method: 'POST',
             headers: {
@@ -76,36 +90,34 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!res.ok) throw new Error('Failed to process payment');
             return res.json();
         })
-        .then(data => {
+        .then(() => {
+            ui.pending.classList.add('hidden');
             if (action === 'capture') {
-                showState(ui.success);
+                if (ui.successSummary) {
+                    ui.successSummary.textContent = `${formattedAmount} has been authorized for ${merchantLabel}.`;
+                }
+                ui.success.classList.remove('hidden');
+                ui.success.classList.add('flex');
             } else {
-                showState(ui.declined);
+                if (ui.declinedSummary) {
+                    ui.declinedSummary.textContent = `Payment of ${formattedAmount} to ${merchantLabel} was declined.`;
+                }
+                ui.declined.classList.remove('hidden');
+                ui.declined.classList.add('flex');
             }
-            // Add animation classes
-            setTimeout(() => {
-                const activeState = action === 'capture' ? ui.success : ui.declined;
-                activeState.classList.remove('scale-95', 'opacity-0');
-                activeState.classList.add('scale-100', 'opacity-100');
-            }, 50);
         })
         .catch(err => {
-            btnElement.innerHTML = originalText;
+            btnElement.innerHTML = originalHtml;
             ui.btnAccept.disabled = false;
             ui.btnDecline.disabled = false;
             alert(err.message);
         });
     }
 
-    function showState(activeElement) {
-        [ui.loading, ui.error, ui.checkout, ui.success, ui.declined].forEach(el => {
-            el.classList.add('hidden');
-        });
-        activeElement.classList.remove('hidden');
-    }
-
     function showError(msg) {
+        ui.loading.classList.add('hidden');
+        ui.checkout.classList.add('hidden');
         ui.errorMessage.textContent = msg;
-        showState(ui.error);
+        ui.error.classList.remove('hidden');
     }
 });

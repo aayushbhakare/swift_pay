@@ -1,6 +1,7 @@
 import uuid
 from decimal import Decimal
 from django.db import models
+from django.contrib.auth.hashers import check_password
 from django.contrib.auth.models import User
 from django.core.validators import RegexValidator
 
@@ -33,6 +34,26 @@ class Merchant(models.Model):
 
     def is_profile_complete(self):
         return all([self.name, self.pan, self.bank_name, self.account_number, self.ifsc_code])
+
+    @classmethod
+    def lookup_by_api_key(cls, raw_key: str):
+        if not raw_key or not isinstance(raw_key, str):
+            return None
+        token = raw_key.strip()
+        if not token:
+            return None
+
+        if ':' in token:
+            key_id, key_secret = token.split(':', 1)
+            api_key_obj = ApiKey.objects.select_related('merchant__user').filter(key_id=key_id).first()
+            if api_key_obj and check_password(key_secret, api_key_obj.key_secret):
+                return api_key_obj.merchant
+            return None
+
+        for api_key_obj in ApiKey.objects.select_related('merchant__user').iterator():
+            if check_password(token, api_key_obj.key_secret):
+                return api_key_obj.merchant
+        return None
 
 
 

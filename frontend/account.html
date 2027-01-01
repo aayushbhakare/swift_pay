@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Account — SwiftPay Merchant Portal</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/theme.js"></script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .ambient-card {
+      box-shadow: 0 2px 8px rgba(16, 28, 50, 0.04);
+      transition: box-shadow 0.2s ease;
+    }
+    .ambient-card:hover {
+      box-shadow: 0 6px 16px rgba(16, 28, 50, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-30 w-full bg-surface-container-lowest border-b border-outline-variant">
+    <div class="flex justify-between items-center w-full px-space-lg max-w-7xl mx-auto h-16">
+      <div class="flex items-center gap-8 h-full">
+        <a class="flex items-center gap-2.5 font-title-lg text-title-lg text-primary font-bold tracking-tight group" href="landingpage.html">
+          <img src="logo.svg" alt="" class="w-8 h-8 shrink-0 transition-transform group-hover:scale-105" />
+          <span>SwiftPay</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 h-full">
+          <a class="inline-flex items-center h-full border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" href="dashboard.html">Overview</a>
+          <a class="inline-flex items-center h-full border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" href="profile.html">Business Profile</a>
+          <a aria-current="page" class="inline-flex items-center h-full border-b-2 border-[#2563EB] text-[#101C32] font-semibold font-label-lg text-label-lg transition-colors" href="account.html">Account</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <button aria-controls="portal-mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="md:hidden p-2 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container-low" id="portal-mobile-menu-btn" type="button">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div id="merchant-avatar" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center font-label-md text-label-md text-primary-container select-none" title="Merchant Account">SP</div>
+        <button id="logout-btn" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all duration-200 font-label-lg text-label-lg" title="Logout" type="button">
+          <span class="material-symbols-outlined">logout</span>
+          <span class="hidden sm:inline">Logout</span>
+        </button>
+      </div>
+    </div>
+    <div id="portal-mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface-container-lowest px-space-lg py-3 space-y-1">
+      <a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low" href="dashboard.html">Overview</a>
+      <a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low" href="profile.html">Business Profile</a>
+      <a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg bg-surface-container-low text-primary-container" href="account.html">Account</a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-space-lg py-space-xl">
+    <div class="mb-space-xl">
+      <h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Account &amp; Developer Settings</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs">
+        Manage your live API credentials, webhook endpoint, and merchant verification status.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+      <!-- API Keys & Webhooks -->
+      <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-space-lg">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-lg bg-surface-container-low text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined">key</span>
+            </div>
+            <div>
+              <h2 class="font-title-md text-title-md text-on-surface">API Keys &amp; Webhooks</h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Production credentials and webhook dispatch URL.</p>
+            </div>
+          </div>
+          <button id="generate-key-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-secondary-container active:scale-95 transition-all duration-200 disabled:opacity-60" type="button">
+            <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+            <span>Generate API Key</span>
+          </button>
+        </div>
+
+        <div class="space-y-space-md">
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="api-key-display">Active Key ID</label>
+            <div class="flex items-center gap-space-sm">
+              <input id="api-key-display" class="w-full min-h-[44px] px-space-md rounded-xl border border-outline-variant bg-surface-container-low text-on-surface font-mono-md text-mono-md focus:outline-none" placeholder="No API key generated yet" readonly="" type="text" value="" />
+              <button aria-label="Copy Key ID" id="copy-inline-key-btn" class="min-h-[44px] px-space-md rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low active:scale-95 transition-all duration-200 flex items-center justify-center" type="button">
+                <span class="material-symbols-outlined" style="font-size: 18px;">content_copy</span>
+              </button>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">
+              For security, your <code class="font-mono-sm bg-surface-container-low px-1 py-0.5 rounded">key_secret</code> is hashed and only displayed once at generation time.
+            </p>
+          </div>
+
+          <div class="pt-space-sm border-t border-outline-variant/60">
+            <label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="webhook">Webhook Endpoint URL</label>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mb-2">SwiftPay dispatches signed <code class="font-mono-sm bg-surface-container-low px-1 py-0.5 rounded">payment.*</code> events to this endpoint.</p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
+              <input class="flex-1 min-h-[44px] px-space-md rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-mono-md text-mono-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" id="webhook" placeholder="https://api.yourdomain.com/webhooks/swiftpay" type="url" value="" />
+              <button id="save-webhook-btn" class="min-h-[44px] px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-inverse-surface active:scale-95 transition-all duration-200 shrink-0 disabled:opacity-60" type="button">
+                Save Webhook
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account Verification & Readiness -->
+      <section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card space-y-space-md">
+        <div class="flex items-center gap-space-sm">
+          <div class="w-9 h-9 rounded-lg bg-surface-container-low text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined">verified_user</span>
+          </div>
+          <div>
+            <h2 class="font-title-md text-title-md text-on-surface">Merchant Verification</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Requirements to issue live API keys.</p>
+          </div>
+        </div>
+
+        <div class="divide-y divide-outline-variant">
+          <div class="py-3 flex items-center justify-between gap-3">
+            <span class="font-body-md text-body-md text-on-surface-variant">Account Email</span>
+            <span id="account-email" class="font-mono-sm text-mono-sm text-on-surface truncate">—</span>
+          </div>
+          <div class="py-3 flex items-center justify-between gap-3">
+            <span class="font-body-md text-body-md text-on-surface-variant">Merchant ID</span>
+            <span id="account-merchant-id" class="font-mono-sm text-mono-sm text-on-surface truncate">—</span>
+          </div>
+          <div class="py-3 flex items-center justify-between gap-3">
+            <span class="font-body-md text-body-md text-on-surface-variant">Phone Verification</span>
+            <span id="account-phone-badge" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md">—</span>
+          </div>
+          <div class="py-3 flex items-center justify-between gap-3">
+            <span class="font-body-md text-body-md text-on-surface-variant">KYC &amp; Bank Details</span>
+            <span id="account-profile-badge" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md">—</span>
+          </div>
+        </div>
+
+        <a href="profile.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-primary-container font-label-lg text-label-lg hover:bg-surface-container-low transition-colors">
+          <span>Edit Business Profile</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- Developer Quickstart -->
+      <section class="lg:col-span-12 bg-inverse-surface text-inverse-on-surface border border-outline rounded-xl p-space-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="font-title-md text-title-md text-inverse-on-surface">API Quickstart</h2>
+            <p class="font-body-sm text-body-sm text-secondary-fixed-dim mt-0.5">Authenticate server-to-server payment creation requests using your generated API key.</p>
+          </div>
+          <button id="copy-curl-btn" class="self-start md:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline font-label-md text-label-md text-inverse-on-surface hover:bg-primary-container transition-colors" type="button">
+            <span class="material-symbols-outlined" style="font-size: 16px;">content_copy</span>
+            <span id="copy-curl-label">Copy cURL</span>
+          </button>
+        </div>
+        <pre id="quickstart-curl" class="p-4 rounded-xl bg-on-background border border-outline font-mono-sm text-mono-sm text-inverse-on-surface overflow-x-auto leading-relaxed"><code>curl -X POST https://swiftpay-2hae.onrender.com/api/v1/payments/ \
+  -H "X-Merchant-Key: &lt;YOUR_KEY_SECRET&gt;" \
+  -H "Idempotency-Key: order_12345" \
+  -H "Content-Type: application/json" \
+  -d '{"amount": "100.00", "currency": "INR"}'</code></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="w-full border-t border-outline-variant bg-surface-container-lowest mt-space-xl">
+    <div class="max-w-7xl mx-auto px-space-lg py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md">
+      <p class="font-body-sm text-body-sm text-on-surface-variant">© 2026 SwiftPay</p>
+      <div class="flex items-center gap-space-lg">
+        <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="dashboard.html">Overview</a>
+        <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="profile.html">Business Profile</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- API Key Generated Modal -->
+  <div id="api-key-modal" class="hidden fixed inset-0 z-50 bg-on-background/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-xl max-w-lg w-full shadow-2xl">
+      <div class="flex justify-between items-start mb-6">
+        <div>
+          <h2 class="font-headline-sm text-headline-sm text-on-surface">API Keys Generated</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">Copy your Key Secret now — you won't be able to view it again.</p>
+        </div>
+        <button id="close-modal-btn" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="modal-key-id">Key ID</label>
+          <div class="flex items-center gap-2">
+            <input id="modal-key-id" type="text" readonly="" class="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-mono-md text-mono-md text-on-surface cursor-default focus:outline-none" />
+            <button id="copy-key-id" class="min-h-[44px] px-3.5 rounded-xl border border-outline-variant hover:bg-surface-container-low transition-colors text-on-surface-variant hover:text-on-surface" type="button">
+              <span class="material-symbols-outlined">content_copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="modal-key-secret">API Key Secret</label>
+          <div class="flex items-center gap-2">
+            <input id="modal-key-secret" type="text" readonly="" class="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-mono-md text-mono-md text-on-surface cursor-default focus:outline-none" />
+            <button id="copy-key-secret" class="min-h-[44px] px-3.5 rounded-xl border border-outline-variant hover:bg-surface-container-low transition-colors text-on-surface-variant hover:text-on-surface" type="button">
+              <span class="material-symbols-outlined">content_copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button id="done-modal-btn" class="bg-secondary hover:bg-secondary-container text-on-secondary font-label-lg text-label-lg px-6 py-3 rounded-xl transition-colors w-full" type="button">I have saved my Key Secret</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/components.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

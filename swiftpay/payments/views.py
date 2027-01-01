@@ -102,7 +102,7 @@ def capture_payment(request, payment_id):
 @permission_classes([IsAuthenticated])
 def get_payment(request, payment_id):
     try:
-        merchant = request.user.merchant
+        merchant = getattr(request, 'merchant', request.user.merchant)
     except Merchant.DoesNotExist:
         return Response({"error": "No merchant associated with this user."}, status=status.HTTP_403_FORBIDDEN)
 

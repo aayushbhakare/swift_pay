@@ -2,16 +2,16 @@ class DashboardApp {
     constructor() {
         this.cacheDOM();
         this.checkAuth();
+        Components.initPortalShell();
         this.bindEvents();
-        
-        // Initial Load
+
         this.loadBalance();
+        this.loadProfileSummary();
         this.loadPayments();
     }
 
     cacheDOM() {
         this.dom = {
-            logoutBtn: document.getElementById('logout-btn'),
             merchantNameEl: document.getElementById('merchant-name'),
             availableEl: document.getElementById('available-balance'),
             pendingEl: document.getElementById('pending-balance'),
@@ -25,6 +25,8 @@ class DashboardApp {
             pageInfo: document.getElementById('page-info'),
             successRateEl: document.getElementById('success-rate'),
             webhookRateEl: document.getElementById('webhook-rate'),
+            webhookStatusBadge: document.getElementById('webhook-status-badge'),
+            webhookEndpointDisplay: document.getElementById('webhook-endpoint-display'),
             volumeChartEl: document.getElementById('volume-chart-container'),
             volumeLabelsEl: document.getElementById('volume-chart-labels'),
             exportBtn: document.getElementById('export-csv-btn'),
@@ -38,51 +40,11 @@ class DashboardApp {
 
     checkAuth() {
         if (!SwiftPayAPI.getToken()) {
-            window.location.href = 'landingpage.html';
+            window.location.href = 'login.html';
         }
     }
 
     bindEvents() {
-        if (this.dom.logoutBtn) {
-            this.dom.logoutBtn.addEventListener('click', () => {
-                SwiftPayAPI.clearToken();
-                window.location.href = 'landingpage.html';
-            });
-        }
-
-        const applyFilters = () => {
-            DashboardState.updateFilters({
-                status: this.dom.filterStatus ? this.dom.filterStatus.value : '',
-                min_amount: this.dom.filterMinAmount ? this.dom.filterMinAmount.value : '',
-                max_amount: this.dom.filterMaxAmount ? this.dom.filterMaxAmount.value : '',
-                start_date: this.dom.filterStartDate ? this.dom.filterStartDate.value : '',
-                end_date: this.dom.filterEndDate ? this.dom.filterEndDate.value : ''
-            });
-            this.loadPayments();
-        };
-
-        if (this.dom.filterStatus) this.dom.filterStatus.addEventListener('change', applyFilters);
-        if (this.dom.filterMinAmount) this.dom.filterMinAmount.addEventListener('change', applyFilters);
-        if (this.dom.filterMaxAmount) this.dom.filterMaxAmount.addEventListener('change', applyFilters);
-        if (this.dom.filterStartDate) this.dom.filterStartDate.addEventListener('change', applyFilters);
-        if (this.dom.filterEndDate) this.dom.filterEndDate.addEventListener('change', applyFilters);
-
-        if (this.dom.sortAmountBtn) {
-            this.dom.sortAmountBtn.addEventListener('click', () => {
-                const current = DashboardState.get().filters.ordering;
-                DashboardState.updateFilters({ ordering: current === 'amount' ? '-amount' : 'amount' });
-                this.loadPayments();
-            });
-        }
-
-        if (this.dom.sortDateBtn) {
-            this.dom.sortDateBtn.addEventListener('click', () => {
-                const current = DashboardState.get().filters.ordering;
-                DashboardState.updateFilters({ ordering: current === 'created_at' ? '-created_at' : 'created_at' });
-                this.loadPayments();
-            });
-        }
-
         if (this.dom.exportBtn) {
             this.dom.exportBtn.addEventListener('click', () => {
                 if (this.dom.exportModal) {
@@ -91,7 +53,7 @@ class DashboardApp {
                 }
             });
         }
-        
+
         if (this.dom.closeExportModalBtn) {
             this.dom.closeExportModalBtn.addEventListener('click', () => {
                 if (this.dom.exportModal) {
@@ -100,7 +62,7 @@ class DashboardApp {
                 }
             });
         }
-        
+
         if (this.dom.confirmExportBtn) {
             this.dom.confirmExportBtn.addEventListener('click', () => this.exportCSV());
         }
@@ -114,7 +76,7 @@ class DashboardApp {
                 }
             });
         }
-        
+
         if (this.dom.nextPageBtn) {
             this.dom.nextPageBtn.addEventListener('click', () => {
                 const state = DashboardState.get();
@@ -130,8 +92,6 @@ class DashboardApp {
         }
     }
 
-    // handleFilterClick removed in favor of table header filters
-
     handleRowClick(e) {
         const row = e.target.closest('tr[data-payment-id]');
         if (!row) return;
@@ -143,9 +103,9 @@ class DashboardApp {
 
     async loadPayments() {
         const state = DashboardState.get();
-        if(this.dom.tbody) this.dom.tbody.innerHTML = '';
-        if(this.dom.tableEmpty) this.dom.tableEmpty.classList.add('hidden');
-        if(this.dom.tableLoading) this.dom.tableLoading.classList.remove('hidden');
+        if (this.dom.tbody) this.dom.tbody.innerHTML = '';
+        if (this.dom.tableEmpty) this.dom.tableEmpty.classList.add('hidden');
+        if (this.dom.tableLoading) this.dom.tableLoading.classList.remove('hidden');
 
         try {
             const params = { page: state.currentPage, ...state.filters };
@@ -155,10 +115,10 @@ class DashboardApp {
             this.renderPayments();
         } catch (err) {
             console.error('Failed to load payments:', err);
-            if(this.dom.tbody) this.dom.tbody.innerHTML = '';
-            if(this.dom.tableEmpty) this.dom.tableEmpty.classList.remove('hidden');
+            if (this.dom.tbody) this.dom.tbody.innerHTML = '';
+            if (this.dom.tableEmpty) this.dom.tableEmpty.classList.remove('hidden');
         } finally {
-            if(this.dom.tableLoading) this.dom.tableLoading.classList.add('hidden');
+            if (this.dom.tableLoading) this.dom.tableLoading.classList.add('hidden');
         }
     }
 
@@ -172,20 +132,45 @@ class DashboardApp {
         }
     }
 
+    async loadProfileSummary() {
+        try {
+            const profile = await SwiftPayAPI.request('/merchants/profile/');
+            const url = profile.webhook_url || '';
+            if (this.dom.webhookEndpointDisplay) {
+                this.dom.webhookEndpointDisplay.textContent = url || 'Not configured';
+            }
+            if (this.dom.webhookRateEl) {
+                this.dom.webhookRateEl.textContent = url ? 'Endpoint Active' : 'No Endpoint Set';
+            }
+            if (this.dom.webhookStatusBadge) {
+                if (url) {
+                    this.dom.webhookStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md';
+                    this.dom.webhookStatusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-on-tertiary-fixed-variant"></span>Configured';
+                } else {
+                    this.dom.webhookStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md';
+                    this.dom.webhookStatusBadge.textContent = 'Unconfigured';
+                }
+            }
+        } catch (err) {
+            console.error('Failed to load webhook profile summary:', err);
+        }
+    }
+
     renderBalance() {
         const state = DashboardState.get();
         if (!state.balance) return;
 
         const b = state.balance;
-        if(this.dom.merchantNameEl) this.dom.merchantNameEl.textContent = b.merchant_name || 'Merchant';
-        if(this.dom.availableEl) this.dom.availableEl.textContent = Components.formatCurrency(b.available_balance, b.currency);
-        if(this.dom.pendingEl) this.dom.pendingEl.textContent = Components.formatCurrency(b.pending_balance, b.currency);
+        if (this.dom.merchantNameEl) this.dom.merchantNameEl.textContent = b.merchant_name || 'Merchant';
+        Components.setMerchantAvatar(b.merchant_name || 'SwiftPay');
+        if (this.dom.availableEl) this.dom.availableEl.textContent = Components.formatCurrency(b.available_balance, b.currency);
+        if (this.dom.pendingEl) this.dom.pendingEl.textContent = Components.formatCurrency(b.pending_balance, b.currency);
     }
 
     renderPayments() {
         const state = DashboardState.get();
-        if(!this.dom.tbody) return;
-        
+        if (!this.dom.tbody) return;
+
         this.dom.tbody.innerHTML = '';
 
         if (state.payments.length === 0) {
@@ -195,7 +180,7 @@ class DashboardApp {
 
         this.updatePaginationUI(state);
         this.renderStats(state);
-        
+
         state.payments.forEach(payment => {
             const row = Components.createPaymentRow(payment);
             this.dom.tbody.appendChild(row);
@@ -207,128 +192,121 @@ class DashboardApp {
     }
 
     renderEmptyState() {
-        if(this.dom.tableEmpty) this.dom.tableEmpty.classList.remove('hidden');
-        if(this.dom.resultsCount) this.dom.resultsCount.textContent = '0 payments';
-        if(this.dom.pageInfo) this.dom.pageInfo.textContent = 'Page 1 of 1';
-        if(this.dom.prevPageBtn) this.dom.prevPageBtn.disabled = true;
-        if(this.dom.nextPageBtn) this.dom.nextPageBtn.disabled = true;
-        if(this.dom.successRateEl) this.dom.successRateEl.textContent = '--';
-        if(this.dom.webhookRateEl) this.dom.webhookRateEl.textContent = '--';
-        if(this.dom.volumeChartEl) this.dom.volumeChartEl.innerHTML = '';
-        if(this.dom.volumeLabelsEl) this.dom.volumeLabelsEl.innerHTML = '';
-        if(this.dom.todayEl) this.dom.todayEl.textContent = '0';
+        if (this.dom.tableEmpty) this.dom.tableEmpty.classList.remove('hidden');
+        if (this.dom.resultsCount) this.dom.resultsCount.textContent = '0 payments';
+        if (this.dom.pageInfo) this.dom.pageInfo.textContent = 'Page 1 of 1';
+        if (this.dom.prevPageBtn) this.dom.prevPageBtn.disabled = true;
+        if (this.dom.nextPageBtn) this.dom.nextPageBtn.disabled = true;
+        if (this.dom.countEl) this.dom.countEl.textContent = '0';
+        if (this.dom.successRateEl) this.dom.successRateEl.textContent = '--';
+        this.renderVolumeChart(this.buildEmptyDailyVolumes());
     }
 
     updatePaginationUI(state) {
-        if(this.dom.tableEmpty) this.dom.tableEmpty.classList.add('hidden');
-        if(this.dom.resultsCount) this.dom.resultsCount.textContent = `${state.totalCount} payment${state.totalCount !== 1 ? 's' : ''}`;
-        if(this.dom.pageInfo) this.dom.pageInfo.textContent = `Page ${state.currentPage} of ${state.numPages}`;
-        if(this.dom.prevPageBtn) this.dom.prevPageBtn.disabled = state.currentPage <= 1;
-        if(this.dom.nextPageBtn) this.dom.nextPageBtn.disabled = state.currentPage >= state.numPages;
+        if (this.dom.tableEmpty) this.dom.tableEmpty.classList.add('hidden');
+        if (this.dom.resultsCount) {
+            const start = (state.currentPage - 1) * 10 + 1;
+            const end = start + state.payments.length - 1;
+            this.dom.resultsCount.textContent = state.totalCount > 0
+                ? `Showing ${start}–${end} of ${state.totalCount}`
+                : '0 payments';
+        }
+        if (this.dom.pageInfo) this.dom.pageInfo.textContent = `Page ${state.currentPage} of ${state.numPages}`;
+        if (this.dom.prevPageBtn) this.dom.prevPageBtn.disabled = state.currentPage <= 1;
+        if (this.dom.nextPageBtn) this.dom.nextPageBtn.disabled = state.currentPage >= state.numPages;
+    }
+
+    buildEmptyDailyVolumes() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const dailyVolumes = {};
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date(today);
+            d.setDate(d.getDate() - i);
+            dailyVolumes[d.toLocaleDateString('en-US', { weekday: 'short' })] = 0;
+        }
+        return dailyVolumes;
     }
 
     renderStats(state) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        let todayCount = 0;
-        let successCount = 0;
-
-        const dailyVolumes = {};
-        for(let i=6; i>=0; i--) {
-            const d = new Date(today);
-            d.setDate(d.getDate() - i);
-            dailyVolumes[d.toLocaleDateString('en-US', {weekday: 'short'})] = 0;
-        }
+        const dailyVolumes = this.buildEmptyDailyVolumes();
+        let pageSuccessCount = 0;
 
         state.payments.forEach(p => {
             const pDate = new Date(p.created_at);
-            if (pDate >= today) todayCount++;
-            if (p.status === 'SETTLED') successCount++;
-            
-            const pDay = pDate.toLocaleDateString('en-US', {weekday: 'short'});
-            if(dailyVolumes[pDay] !== undefined && p.status !== 'FAILED') {
+            if (p.status === 'SETTLED' || p.status === 'CAPTURED') {
+                pageSuccessCount++;
+            }
+            const pDay = pDate.toLocaleDateString('en-US', { weekday: 'short' });
+            if (dailyVolumes[pDay] !== undefined && p.status !== 'FAILED') {
                 dailyVolumes[pDay] += parseFloat(p.amount);
             }
         });
-        
-        if(this.dom.countEl) this.dom.countEl.textContent = state.totalCount || 0;
-        
-        if(this.dom.successRateEl) {
-            if (state.totalCount === 0) {
+
+        if (this.dom.countEl) this.dom.countEl.textContent = state.totalCount || 0;
+
+        if (this.dom.successRateEl) {
+            if (state.totalCount === 0 || state.payments.length === 0) {
                 this.dom.successRateEl.textContent = '--';
-            } else {
+            } else if (state.totalSuccessCount !== null) {
                 const rate = ((state.totalSuccessCount / state.totalCount) * 100).toFixed(1);
                 this.dom.successRateEl.textContent = `${rate}%`;
+            } else {
+                const rate = ((pageSuccessCount / state.payments.length) * 100).toFixed(1);
+                this.dom.successRateEl.textContent = `${rate}%`;
             }
-        }
-        
-        if(this.dom.webhookRateEl) {
-            this.dom.webhookRateEl.textContent = 'Metrics Unavailable';
         }
 
         this.renderVolumeChart(dailyVolumes);
     }
 
     renderVolumeChart(dailyVolumes) {
-        if(!this.dom.volumeChartEl || !this.dom.volumeLabelsEl) return;
-        
+        if (!this.dom.volumeChartEl || !this.dom.volumeLabelsEl) return;
+
         this.dom.volumeChartEl.innerHTML = '';
         this.dom.volumeLabelsEl.innerHTML = '';
-        
+
+        const currency = this.dom && DashboardState.get().balance?.currency ? DashboardState.get().balance.currency : 'INR';
         const maxVol = Math.max(...Object.values(dailyVolumes), 100);
-        
+
         Object.entries(dailyVolumes).forEach(([day, vol], idx) => {
-            const heightPct = Math.max((vol / maxVol) * 100, 5);
+            const heightPct = vol > 0 ? Math.max((vol / maxVol) * 100, 8) : 4;
             const isToday = idx === 6;
-            
-            const barContainer = document.createElement('div');
-            barContainer.className = 'flex-1 flex flex-col items-center gap-1 h-full justify-end group/bar';
-            
-            const tooltip = document.createElement('span');
-            tooltip.className = `text-[10px] opacity-0 group-hover/bar:opacity-100 transition-opacity duration-200 ${isToday ? 'text-primary font-medium' : 'text-secondary'}`;
-            tooltip.textContent = Components.formatCurrency(vol).replace('.00', '');
-            
+
+            const barWrapper = document.createElement('div');
+            barWrapper.className = 'group relative flex flex-col items-center h-full justify-end';
+
+            const tooltip = document.createElement('div');
+            tooltip.className = 'opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none absolute -top-9 bg-primary-container text-on-primary px-2.5 py-1 rounded-lg font-mono-sm text-mono-sm whitespace-nowrap shadow-md z-20';
+            tooltip.textContent = Components.formatCurrency(vol, currency);
+
             const bar = document.createElement('div');
-            bar.className = `w-full rounded-t-sm transition-all ${isToday ? 'bg-primary' : 'bg-primary-container/20 hover:bg-primary-container/50'}`;
+            bar.className = `w-full max-w-[40px] rounded-t-xl transition-all duration-200 cursor-pointer ${
+                isToday
+                    ? 'bg-secondary group-hover:bg-primary-container'
+                    : 'bg-secondary-container/80 group-hover:bg-secondary'
+            }`;
             bar.style.height = `${heightPct}%`;
-            
-            barContainer.appendChild(tooltip);
-            barContainer.appendChild(bar);
-            this.dom.volumeChartEl.appendChild(barContainer);
-            
+
+            barWrapper.appendChild(tooltip);
+            barWrapper.appendChild(bar);
+            this.dom.volumeChartEl.appendChild(barWrapper);
+
             const labelSpan = document.createElement('span');
+            labelSpan.className = isToday ? 'text-primary-container font-semibold' : '';
             labelSpan.textContent = day;
-            if (idx !== 0 && idx !== 6) {
-                labelSpan.className = 'opacity-0';
-            }
             this.dom.volumeLabelsEl.appendChild(labelSpan);
         });
     }
 
-    async appendDetailRow(payment) {
-        if(!this.dom.tbody) return;
-        
-        const detailTr = document.createElement('tr');
-        detailTr.className = 'detail-row';
-        detailTr.dataset.detailFor = payment.id;
-        const td = document.createElement('td');
-        td.colSpan = 4;
-        td.className = 'p-0';
-        detailTr.appendChild(td);
-
-        td.innerHTML = '<div class="p-8 text-center text-secondary"><div class="inline-block w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin mr-2 align-middle"></div>Loading payment details...</div>';
-        
+    appendDetailRow(payment) {
+        if (!this.dom.tbody) return;
         const paymentRow = this.dom.tbody.querySelector(`tr[data-payment-id="${payment.id}"]`);
+        const detailsNode = Components.createDetailContent(payment);
         if (paymentRow && paymentRow.nextSibling) {
-            this.dom.tbody.insertBefore(detailTr, paymentRow.nextSibling);
+            this.dom.tbody.insertBefore(detailsNode, paymentRow.nextSibling);
         } else {
-            this.dom.tbody.appendChild(detailTr);
-        }
-
-        const detailsNode = Components.createDetailContent(payment, []);
-        if (paymentRow && paymentRow.nextSibling) {
-            this.dom.tbody.insertBefore(detailsNode, detailTr);
-            detailTr.remove();
+            this.dom.tbody.appendChild(detailsNode);
         }
     }
 
@@ -337,23 +315,23 @@ class DashboardApp {
             this.dom.confirmExportBtn.textContent = 'Downloading...';
             this.dom.confirmExportBtn.disabled = true;
         }
-        
+
         try {
             const startDate = this.dom.exportStartDate ? this.dom.exportStartDate.value : '';
             const endDate = this.dom.exportEndDate ? this.dom.exportEndDate.value : '';
-            
+
             const params = { export: 'csv' };
             if (startDate) params.start_date = startDate;
             if (endDate) params.end_date = endDate;
             const qs = new URLSearchParams(params).toString();
-            
+
             const blob = await SwiftPayAPI.request(`/payments/?${qs}`, { responseType: 'blob' });
-            
+
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             a.download = `payments_export_${new Date().toISOString().split('T')[0]}.csv`;
             a.click();
-            
+
             if (this.dom.exportModal) {
                 this.dom.exportModal.classList.add('hidden');
                 this.dom.exportModal.classList.remove('flex');

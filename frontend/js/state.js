@@ -10,14 +10,14 @@ const DashboardState = {
     currentPage: 1,
     payments: [],
     totalCount: 0,
-    totalSuccessCount: 0,
+    totalSuccessCount: null,
     numPages: 1,
     expandedRows: new Set(),
     balance: null,
     merchantName: '',
 
     get() { return this; },
-    
+
     updateFilters(newFilters) {
         this.filters = { ...this.filters, ...newFilters };
         this.currentPage = 1;
@@ -32,9 +32,11 @@ const DashboardState = {
     setPayments(data) {
         this.payments = data.results || [];
         this.totalCount = data.count || 0;
-        this.totalSuccessCount = data.total_success_count || 0;
-        this.numPages = data.num_pages || 1;
-        this.currentPage = data.current_page || 1;
+        this.totalSuccessCount = typeof data.total_success_count === 'number' ? data.total_success_count : null;
+        this.numPages = data.num_pages || Math.max(1, Math.ceil(this.totalCount / 10));
+        if (typeof data.current_page === 'number') {
+            this.currentPage = data.current_page;
+        }
     },
 
     setBalance(data) {

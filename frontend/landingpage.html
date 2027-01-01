@@ -1,282 +1,732 @@
-<!DOCTYPE html><html class="light" lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>SwiftPay - Transparent Payments for Merchants</title>
-<link rel="icon" type="image/jpeg" href="favicon.jpg">
-<!-- Material Symbols -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<!-- Google Fonts: Inter and Hanken Grotesk -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Google Identity Services -->
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-<!-- Tailwind Configuration -->
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "outline-variant": "#c2c6d6",
-                    "on-error": "#ffffff",
-                    "inverse-surface": "#2a313d",
-                    "on-secondary": "#ffffff",
-                    "on-secondary-fixed": "#141b2b",
-                    "on-surface": "#151c27",
-                    "outline": "#727785",
-                    "on-tertiary-fixed": "#311400",
-                    "on-secondary-fixed-variant": "#404758",
-                    "tertiary": "#924700",
-                    "primary-fixed": "#d8e2ff",
-                    "secondary-container": "#d9dff5",
-                    "surface-tint": "#005ac2",
-                    "on-background": "#151c27",
-                    "surface-container-high": "#e2e8f8",
-                    "secondary-fixed-dim": "#c0c6db",
-                    "on-tertiary-fixed-variant": "#723600",
-                    "inverse-primary": "#adc6ff",
-                    "on-error-container": "#93000a",
-                    "secondary": "#575e70",
-                    "on-primary-fixed": "#001a42",
-                    "tertiary-fixed-dim": "#ffb786",
-                    "on-tertiary": "#ffffff",
-                    "surface-container": "#e7eefe",
-                    "on-surface-variant": "#424754",
-                    "secondary-fixed": "#dce2f7",
-                    "on-tertiary-container": "#fffbff",
-                    "on-primary": "#ffffff",
-                    "on-secondary-container": "#5c6274",
-                    "tertiary-container": "#b75b00",
-                    "surface-container-highest": "#dce2f3",
-                    "surface-container-low": "#f0f3ff",
-                    "inverse-on-surface": "#ebf1ff",
-                    "surface-container-lowest": "#ffffff",
-                    "on-primary-container": "#fefcff",
-                    "error-container": "#ffdad6",
-                    "surface-dim": "#d3daea",
-                    "surface-bright": "#f9f9ff",
-                    "tertiary-fixed": "#ffdcc6",
-                    "on-primary-fixed-variant": "#004395",
-                    "primary-container": "#2170e4",
-                    "background": "#f9f9ff",
-                    "primary-fixed-dim": "#adc6ff",
-                    "primary": "#0058be",
-                    "surface-variant": "#dce2f3",
-                    "error": "#ba1a1a",
-                    "surface": "#f9f9ff"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-            },
-            "spacing": {
-                    "margin-page": "32px",
-                    "gutter": "24px",
-                    "stack-lg": "24px",
-                    "stack-md": "16px",
-                    "stack-sm": "8px",
-                    "container-max": "1280px",
-                    "unit": "4px"
-            },
-            "fontFamily": {
-                    "headline-lg-mobile": [
-                            "Hanken Grotesk"
-                    ],
-                    "headline-lg": [
-                            "Hanken Grotesk"
-                    ],
-                    "body-sm": [
-                            "Inter"
-                    ],
-                    "label-md": [
-                            "Inter"
-                    ],
-                    "headline-md": [
-                            "Hanken Grotesk"
-                    ],
-                    "body-lg": [
-                            "Inter"
-                    ],
-                    "display-lg": [
-                            "Hanken Grotesk"
-                    ],
-                    "code-sm": [
-                            "JetBrains Mono"
-                    ]
-            },
-            "fontSize": {
-                    "headline-lg-mobile": [
-                            "24px",
-                            {
-                                    "lineHeight": "32px",
-                                    "fontWeight": "600"
-                            }
-                    ],
-                    "headline-lg": [
-                            "32px",
-                            {
-                                    "lineHeight": "40px",
-                                    "letterSpacing": "-0.01em",
-                                    "fontWeight": "600"
-                            }
-                    ],
-                    "body-sm": [
-                            "14px",
-                            {
-                                    "lineHeight": "20px",
-                                    "fontWeight": "400"
-                            }
-                    ],
-                    "label-md": [
-                            "12px",
-                            {
-                                    "lineHeight": "16px",
-                                    "fontWeight": "500"
-                            }
-                    ],
-                    "headline-md": [
-                            "20px",
-                            {
-                                    "lineHeight": "28px",
-                                    "fontWeight": "500"
-                            }
-                    ],
-                    "body-lg": [
-                            "16px",
-                            {
-                                    "lineHeight": "24px",
-                                    "fontWeight": "400"
-                            }
-                    ],
-                    "display-lg": [
-                            "48px",
-                            {
-                                    "lineHeight": "56px",
-                                    "letterSpacing": "-0.02em",
-                                    "fontWeight": "600"
-                            }
-                    ],
-                    "code-sm": [
-                            "13px",
-                            {
-                                    "lineHeight": "20px",
-                                    "fontWeight": "400"
-                            }
-                    ]
-            }
-    },
-        },
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>SwiftPay — Payments in motion. Clarity at every step.</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-background": "#151c27",
+            "surface-container": "#e7eefe",
+            "surface-bright": "#f9f9ff",
+            "inverse-on-surface": "#ebf1ff",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#004395",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#adc6ff",
+            "on-surface-variant": "#424754",
+            "surface-tint": "#005ac2",
+            "surface-container-highest": "#dce2f3",
+            "secondary-container": "#d9dff5",
+            "on-primary-container": "#fefcff",
+            "on-error": "#ffffff",
+            "primary-container": "#2170e4",
+            "tertiary": "#924700",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#001a42",
+            "primary-fixed": "#d8e2ff",
+            "tertiary-container": "#b75b00",
+            "outline": "#727785",
+            "primary": "#0058be",
+            "on-secondary-fixed": "#141b2b",
+            "tertiary-fixed-dim": "#ffb786",
+            "on-tertiary-fixed-variant": "#723600",
+            "on-tertiary-fixed": "#311400",
+            "on-secondary-container": "#5c6274",
+            "on-primary": "#ffffff",
+            "surface-container-high": "#e2e8f8",
+            "on-tertiary-container": "#fffbff",
+            "on-surface": "#151c27",
+            "surface-dim": "#d3daea",
+            "outline-variant": "#c2c6d6",
+            "background": "#f9f9ff",
+            "inverse-surface": "#2a313d",
+            "surface": "#f9f9ff",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#adc6ff",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#575e70",
+            "on-secondary-fixed-variant": "#404758",
+            "surface-container-low": "#f0f3ff",
+            "secondary-fixed": "#dce2f7",
+            "tertiary-fixed": "#ffdcc6",
+            "secondary-fixed-dim": "#c0c6db",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#dce2f3"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "gutter": "24px",
+            "container-max": "1280px",
+            "stack-sm": "8px",
+            "stack-md": "16px",
+            "stack-lg": "24px",
+            "unit": "4px",
+            "margin-page": "32px"
+          },
+          fontFamily: {
+            "code-sm": ["JetBrains Mono", "monospace"],
+            "display-lg": ["Hanken Grotesk", "sans-serif"],
+            "headline-md": ["Hanken Grotesk", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-lg-mobile": ["Hanken Grotesk", "sans-serif"],
+            "headline-lg": ["Hanken Grotesk", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "code-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
       }
-    </script>
+    }
+  </script>
+  <style>
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(194, 198, 214, 0.25) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(194, 198, 214, 0.25) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
-<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-sans selection:bg-primary-container selection:text-on-primary-container overscroll-none">
-<!-- TopNavBar (Linear/Transactional context - hidden per guidelines, but providing a simplified version for the logo as it's a landing page) -->
-<header class="w-full bg-surface-container-lowest border-b border-outline-variant">
-<div class="flex justify-between items-center w-full px-margin-page py-4 max-w-container-max mx-auto">
-<div class="font-headline-lg text-headline-lg font-black text-primary">
-                SwiftPay
+<body class="bg-surface text-on-surface font-body-lg text-body-lg antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <!-- 1. Sticky Responsive Navigation Bar -->
+  <header class="sticky top-0 z-50 w-full bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-container-max mx-auto px-4 md:px-margin-page h-16 flex items-center justify-between">
+      <a class="flex items-center gap-2.5 group focus:outline-none" href="#">
+        <img src="logo.svg" alt="" class="w-8 h-8 shrink-0 transition-transform group-hover:scale-105" />
+        <span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">SwiftPay</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+        <a class="font-body-sm text-body-sm text-secondary hover:text-primary transition-colors" href="#benefits">Product</a>
+        <a class="font-body-sm text-body-sm text-secondary hover:text-primary transition-colors" href="#how-it-works">How It Works</a>
+        <a class="font-body-sm text-body-sm text-secondary hover:text-primary transition-colors" href="#developers">Developers</a>
+        <a class="font-body-sm text-body-sm text-secondary hover:text-primary transition-colors" href="#dashboard-showcase">Features</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg font-body-sm text-body-sm font-medium text-on-surface bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors" href="login.html">
+          Log In
+        </a>
+        <a class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg font-body-sm text-body-sm font-medium text-on-primary bg-on-surface hover:bg-inverse-surface transition-colors" href="login.html?mode=register">
+          Get Started
+        </a>
+        <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors" id="mobile-menu-btn" type="button">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hidden md:hidden bg-surface-container-lowest border-b border-outline-variant px-4 py-4 space-y-3" id="mobile-menu">
+      <nav aria-label="Mobile Navigation" class="flex flex-col space-y-2">
+        <a class="mobile-nav-link px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low" href="#benefits">Product</a>
+        <a class="mobile-nav-link px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low" href="#how-it-works">How It Works</a>
+        <a class="mobile-nav-link px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low" href="#developers">Developers</a>
+        <a class="mobile-nav-link px-3 py-2 rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low" href="#dashboard-showcase">Features</a>
+      </nav>
+      <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+        <a class="mobile-nav-link w-full text-center px-4 py-2.5 rounded-lg font-body-sm text-body-sm font-medium text-on-surface border border-outline-variant hover:bg-surface-container-low" href="login.html">Log In</a>
+        <a class="mobile-nav-link w-full text-center px-4 py-2.5 rounded-lg font-body-sm text-body-sm font-medium text-on-primary bg-on-surface hover:bg-inverse-surface" href="login.html?mode=register">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Bold Two-Column Hero Section -->
+    <section class="relative overflow-hidden border-b border-outline-variant bg-surface">
+      <div class="max-w-container-max mx-auto px-4 md:px-margin-page py-16 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              <span class="font-label-md text-label-md tracking-wider text-primary">PAYMENTS FOR MODERN BUSINESSES</span>
             </div>
-<!-- Navigation hidden on landing page per "Linear/Transactional" rule to prioritize the canvas, but keeping a simple login hook -->
-<div class="hidden md:flex items-center gap-gutter"><button id="get-started-btn" class="font-label-md text-label-md bg-primary text-on-primary px-6 py-2 rounded-lg hover:opacity-90 transition-colors cursor-pointer">Get Started</button></div>
-</div>
-</header>
-<!-- Main Content Canvas -->
-<main class="flex-grow flex flex-col items-center w-full">
-<!-- Hero Section -->
-<section class="w-full max-w-container-max mx-auto px-margin-page flex flex-col items-center text-center py-12 md:py-16">
-<h1 class="font-display-lg text-display-lg max-w-3xl mb-stack-lg text-on-background">
-                Payments merchants can actually see through.
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+              Payments in motion. Clarity at every step.
             </h1>
-<p class="font-body-lg text-body-lg text-secondary max-w-2xl mb-12">
-                Know exactly where every payment is in its lifecycle, eliminate missing webhooks, and get paid predictably on time. No black boxes.
+            <p class="font-body-lg text-body-lg text-secondary max-w-lg">
+              Accept payments, track transactions, and stay on top of your balances with one powerful merchant dashboard.
             </p>
-<button id="hero-get-started-btn" class="md:hidden font-label-md text-label-md bg-primary text-on-primary px-8 py-3 rounded-lg hover:opacity-90 transition-colors cursor-pointer text-lg shadow-md hover:shadow-lg">
-    Get Started
-</button>
-</section>
-<!-- How it works -->
-<section class="w-full bg-surface border-y border-outline-variant py-12 md:py-16">
-<div class="max-w-container-max mx-auto px-margin-page">
-<div class="text-center mb-12">
-<h2 class="font-headline-lg text-headline-lg text-on-background mb-stack-sm">The lifecycle of clarity</h2>
-<p class="font-body-lg text-body-lg text-secondary">A transparent flow from initiation to your bank account.</p>
-</div>
-<div class="relative flex flex-col md:flex-row items-center justify-between max-w-4xl mx-auto gap-12 md:gap-0">
-<!-- Connecting line (Desktop) -->
-<div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-px bg-outline-variant z-0"></div>
-<!-- Step 1 -->
-<div class="relative z-10 flex flex-col items-center text-center group mb-12">
-<div class="w-24 h-24 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center mb-stack-md transition-colors group-hover:bg-surface-variant">
-<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 0;">link</span>
-</div>
-<h3 class="font-headline-md text-headline-md text-on-background mb-unit">Connect</h3>
-<p class="font-body-sm text-body-sm text-secondary max-w-[150px]">Link your business in minutes.</p>
-</div>
-<!-- Step 2 -->
-<div class="relative z-10 flex flex-col items-center text-center group mb-12">
-<div class="w-24 h-24 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center mb-stack-md transition-colors group-hover:bg-surface-variant">
-<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 0;">point_of_sale</span>
-</div>
-<h3 class="font-headline-md text-headline-md text-on-background mb-unit">Accept</h3>
-<p class="font-body-sm text-body-sm text-secondary max-w-[150px]">Process payments reliably.</p>
-</div>
-<!-- Step 3 -->
-<div class="relative z-10 flex flex-col items-center text-center group mb-12">
-<div class="w-24 h-24 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center mb-stack-md transition-colors group-hover:bg-surface-variant">
-<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 0;">account_balance</span>
-</div>
-<h3 class="font-headline-md text-headline-md text-on-background mb-unit">Settle</h3>
-<p class="font-body-sm text-body-sm text-secondary max-w-[150px]">Watch funds arrive on time.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Benefits -->
-<section class="w-full max-w-container-max mx-auto px-margin-page py-12">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-<!-- Benefit Card 1 -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 hover:bg-surface-variant transition-colors cursor-default">
-<div class="w-12 h-12 bg-surface border border-outline-variant rounded-lg flex items-center justify-center mb-stack-lg">
-<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 0;">radar</span>
-</div>
-<h3 class="font-headline-md text-headline-md font-bold text-on-background mb-stack-sm">
-                        Track every payment
-                    </h3>
-<p class="font-body-lg text-body-lg text-secondary">Eliminate "where is my money" anxiety with real-time lifecycle tracking for every transaction.</p>
-</div>
-<!-- Benefit Card 2 -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 hover:bg-surface-variant transition-colors cursor-default">
-<div class="w-12 h-12 bg-surface border border-outline-variant rounded-lg flex items-center justify-center mb-stack-lg">
-<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 0;">webhook</span>
-</div>
-<h3 class="font-headline-md text-headline-md font-bold text-on-background mb-stack-sm">
-                        Never miss a webhook
-                    </h3>
-<p class="font-body-lg text-body-lg text-secondary">Stop flying blind. Monitor delivery status with transparent logs and automated failure retries.</p>
-</div>
-<!-- Benefit Card 3 -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 hover:bg-surface-variant transition-colors cursor-default">
-<div class="w-12 h-12 bg-surface border border-outline-variant rounded-lg flex items-center justify-center mb-stack-lg">
-<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 0;">event_available</span>
-</div>
-<h3 class="font-headline-md text-headline-md font-bold text-on-background mb-stack-sm">
-                        Predictable settlement
-                    </h3>
-<p class="font-body-lg text-body-lg text-secondary">Take control of your cash flow with exact settlement dates and zero-surprise payout schedules.</p>
-</div>
-</div>
-</section>
-</main>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a class="inline-flex items-center justify-center px-6 py-3 rounded-lg font-body-sm text-body-sm font-medium text-on-primary bg-on-surface hover:bg-inverse-surface transition-colors" href="login.html?mode=register">
+                Get Started
+              </a>
+              <a class="inline-flex items-center justify-center px-6 py-3 rounded-lg font-body-sm text-body-sm font-medium text-on-surface bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors" href="#dashboard-showcase">
+                Explore Dashboard
+              </a>
+            </div>
+            <p class="font-body-sm text-body-sm text-secondary pt-1">
+              Built for merchants and developers.
+            </p>
+          </div>
 
+          <div class="lg:col-span-7 relative">
+            <div class="absolute -inset-6 bg-grid-pattern opacity-60 rounded-xl pointer-events-none"></div>
+            <div class="relative rounded-xl bg-surface-container-lowest border border-outline-variant p-5 md:p-6">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-outline-variant">
+                <div class="flex items-center gap-2.5">
+                  <img src="logo.svg" alt="" class="w-6 h-6 shrink-0" />
+                  <span class="font-headline-md text-headline-md text-on-surface">SwiftPay Merchant</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-md text-label-md text-secondary">
+                  Product Preview • Illustrative Data
+                </span>
+              </div>
 
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <p class="font-label-md text-label-md text-secondary mb-1">Available Balance</p>
+                  <p class="font-headline-md text-headline-md font-semibold text-on-surface">₹14,82,450.00</p>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <p class="font-label-md text-label-md text-secondary mb-1">Pending Settlement</p>
+                  <p class="font-headline-md text-headline-md font-semibold text-on-surface">₹2,15,800.00</p>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <p class="font-label-md text-label-md text-secondary mb-1">Payment Count</p>
+                  <p class="font-headline-md text-headline-md font-semibold text-on-surface">1,284</p>
+                </div>
+              </div>
 
+              <div class="p-4 rounded-lg bg-surface border border-outline-variant mb-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-body-sm text-body-sm font-medium text-on-surface">7-Day Payment Volume</span>
+                  <span class="font-label-md text-label-md text-secondary">INR (₹)</span>
+                </div>
+                <div class="flex items-end justify-between gap-2 h-24 pt-2">
+                  <div class="flex-1 flex flex-col items-center gap-1.5">
+                    <div class="w-full bg-primary-fixed rounded-t h-12"></div>
+                    <span class="font-label-md text-label-md text-secondary">Mon</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5">
+                    <div class="w-full bg-primary-fixed rounded-t h-16"></div>
+                    <span class="font-label-md text-label-md text-secondary">Tue</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5">
+                    <div class="w-full bg-primary-fixed rounded-t h-14"></div>
+                    <span class="font-label-md text-label-md text-secondary">Wed</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5">
+                    <div class="w-full bg-primary rounded-t h-20"></div>
+                    <span class="font-label-md text-label-md text-on-surface font-medium">Thu</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5">
+                    <div class="w-full bg-primary-fixed rounded-t h-16"></div>
+                    <span class="font-label-md text-label-md text-secondary">Fri</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5">
+                    <div class="w-full bg-primary-fixed rounded-t h-10"></div>
+                    <span class="font-label-md text-label-md text-secondary">Sat</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5">
+                    <div class="w-full bg-primary-fixed rounded-t h-14"></div>
+                    <span class="font-label-md text-label-md text-secondary">Sun</span>
+                  </div>
+                </div>
+              </div>
 
-<div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-on-background/50 backdrop-blur-sm"><div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant w-full max-w-md shadow-lg"><div class="flex justify-between items-center mb-6"><h2 id="modal-title" class="font-headline-md text-headline-md text-on-background">Login to SwiftPay</h2><button id="close-login-modal" class="material-symbols-outlined text-secondary hover:text-on-background cursor-pointer">close</button></div><div class="flex flex-col gap-4"><div id="google-button-container" class="flex justify-center w-full"></div><button id="google-login-btn-fallback" class="hidden flex items-center justify-center gap-2 w-full border border-outline-variant py-3 rounded-lg font-label-md hover:bg-surface-variant transition-colors"><svg class="w-5 h-5" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path></svg>Continue with Google</button><div class="relative py-2"><div class="absolute inset-0 flex items-center"><div class="w-full border-t border-outline-variant"></div></div><div class="relative flex justify-center text-label-md"><span id="or-divider-text" class="bg-surface-container-lowest px-2 text-secondary">Or login with email</span></div></div><form id="auth-form" class="flex flex-col gap-4"><div id="business-name-group" class="hidden flex-col gap-2"><label class="font-label-md text-secondary">Business Name</label><input id="business-name-input" type="text" placeholder="Your Business" class="w-full border border-outline-variant rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"></div><div class="flex flex-col gap-2"><label class="font-label-md text-secondary">Email</label><input id="email-input" type="email" placeholder="hello@example.com" class="w-full border border-outline-variant rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"></div><div class="flex flex-col gap-2"><label class="font-label-md text-secondary">Password</label><input id="password-input" type="password" placeholder="••••••••" class="w-full border border-outline-variant rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"></div><button id="auth-submit-btn" type="submit" class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-md mt-2 hover:opacity-90 transition-colors">Login</button></form><div class="text-center mt-4"><p class="text-secondary font-body-sm text-body-sm"><span id="auth-toggle-text">Don't have an account?</span> <a href="#" id="auth-toggle-link" class="text-primary hover:underline font-label-md">Sign up</a></p></div></div></div></div>
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-body-sm text-body-sm font-medium text-on-surface">Recent Transactions</span>
+                  <a class="font-label-md text-label-md text-primary hover:underline" href="login.html">View all</a>
+                </div>
+                <div class="divide-y divide-outline-variant border border-outline-variant rounded-lg overflow-hidden">
+                  <div class="flex items-center justify-between px-4 py-3 bg-surface-container-lowest">
+                    <div class="flex items-center gap-3">
+                      <span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-low text-on-surface">tx_98421a</span>
+                      <span class="font-body-sm text-body-sm text-secondary hidden sm:inline">UPI • Instant</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                      <span class="font-body-sm text-body-sm font-medium text-on-surface">₹12,400.00</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Successful</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between px-4 py-3 bg-surface-container-lowest">
+                    <div class="flex items-center gap-3">
+                      <span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-low text-on-surface">tx_98420c</span>
+                      <span class="font-body-sm text-body-sm text-secondary hidden sm:inline">Card • Visa</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                      <span class="font-body-sm text-body-sm font-medium text-on-surface">₹48,900.00</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">Pending</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-<script src="js/components.js"></script><script src="js/api.js"></script><script src="js/login.js"></script></body></html>
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-right-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex items-center gap-3 max-w-xs">
+                <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                </div>
+                <div>
+                  <p class="font-body-sm text-body-sm font-medium text-on-surface">Payment Completed</p>
+                  <p class="font-label-md text-label-md text-secondary">₹8,500.00 • <span class="font-code-sm">tx_98422b</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Product Benefits Section -->
+    <section class="py-20 bg-surface-container-low border-b border-outline-variant" id="benefits">
+      <div class="max-w-container-max mx-auto px-4 md:px-margin-page">
+        <div class="max-w-2xl mb-12">
+          <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-3">
+            Everything you need to manage payments.
+          </h2>
+          <p class="font-body-lg text-body-lg text-secondary">
+            Designed with flat precision and clear data hierarchies so your team can act without friction.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary mb-4">
+                <span class="material-symbols-outlined">timeline</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Payment tracking</h3>
+              <p class="font-body-sm text-body-sm text-secondary">
+                Follow transaction status from initiation through completion.
+              </p>
+            </div>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span class="font-body-sm text-body-sm text-on-surface">Payment Initiated</span>
+                </div>
+                <span class="font-code-sm text-code-sm text-secondary">10:42:01</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span class="font-body-sm text-body-sm text-on-surface">Authorized by Bank</span>
+                </div>
+                <span class="font-code-sm text-code-sm text-secondary">10:42:03</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span class="font-body-sm text-body-sm font-medium text-on-surface">Completed</span>
+                </div>
+                <span class="font-code-sm text-code-sm text-primary">10:42:04</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary mb-4">
+                <span class="material-symbols-outlined">dashboard</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Merchant dashboard</h3>
+              <p class="font-body-sm text-body-sm text-secondary">
+                View balances, payment activity and recent transactions.
+              </p>
+            </div>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-label-md text-label-md text-secondary">Daily Activity</span>
+                <span class="font-code-sm text-code-sm text-on-surface">1,284 txns</span>
+              </div>
+              <div class="flex items-end gap-1.5 h-14">
+                <div class="flex-1 bg-primary-fixed rounded-t h-6"></div>
+                <div class="flex-1 bg-primary-fixed rounded-t h-10"></div>
+                <div class="flex-1 bg-primary-fixed rounded-t h-8"></div>
+                <div class="flex-1 bg-primary rounded-t h-14"></div>
+                <div class="flex-1 bg-primary-fixed rounded-t h-11"></div>
+                <div class="flex-1 bg-primary-fixed rounded-t h-9"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary mb-4">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Settlement visibility</h3>
+              <p class="font-body-sm text-body-sm text-secondary">
+                Monitor available funds and pending settlements.
+              </p>
+            </div>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant grid grid-cols-2 gap-4">
+              <div>
+                <p class="font-label-md text-label-md text-secondary">Available</p>
+                <p class="font-body-lg text-body-lg font-semibold text-on-surface">₹14,82,450</p>
+              </div>
+              <div class="border-l border-outline-variant pl-4">
+                <p class="font-label-md text-label-md text-secondary">Pending</p>
+                <p class="font-body-lg text-body-lg font-semibold text-on-surface">₹2,15,800</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary mb-4">
+                <span class="material-symbols-outlined">code</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Developer integration</h3>
+              <p class="font-body-sm text-body-sm text-secondary">
+                Connect payment flows using SwiftPay APIs.
+              </p>
+            </div>
+            <div class="p-4 rounded-lg bg-inverse-surface text-inverse-on-surface font-code-sm text-code-sm overflow-x-auto">
+              <code>POST /api/v1/payments/ • { "amount": "45000.00", "currency": "INR" }</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works Section -->
+    <section class="py-20 bg-surface border-b border-outline-variant" id="how-it-works">
+      <div class="max-w-container-max mx-auto px-4 md:px-margin-page">
+        <div class="max-w-2xl mb-14">
+          <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-3">
+            How it works
+          </h2>
+          <p class="font-body-lg text-body-lg text-secondary">
+            Go from merchant onboarding to live payment tracking in three straightforward steps.
+          </p>
+        </div>
+        <div class="relative grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="hidden md:block absolute top-6 left-12 right-12 h-px bg-outline-variant z-0"></div>
+          <div class="relative z-10 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+            <div class="w-12 h-12 rounded-lg bg-primary text-on-primary font-code-sm text-code-sm font-medium flex items-center justify-center mb-5">01</div>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Create your account</h3>
+            <p class="font-body-sm text-body-sm text-secondary">Set up your merchant profile.</p>
+          </div>
+          <div class="relative z-10 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+            <div class="w-12 h-12 rounded-lg bg-primary text-on-primary font-code-sm text-code-sm font-medium flex items-center justify-center mb-5">02</div>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Integrate payments</h3>
+            <p class="font-body-sm text-body-sm text-secondary">Connect your application to SwiftPay.</p>
+          </div>
+          <div class="relative z-10 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+            <div class="w-12 h-12 rounded-lg bg-primary text-on-primary font-code-sm text-code-sm font-medium flex items-center justify-center mb-5">03</div>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Monitor activity</h3>
+            <p class="font-body-sm text-body-sm text-secondary">Track payments and balances in your dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Developer Section (Dark Navy) -->
+    <section class="py-20 bg-inverse-surface text-inverse-on-surface border-b border-outline" id="developers">
+      <div class="max-w-container-max mx-auto px-4 md:px-margin-page">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full border border-outline font-label-md text-label-md text-inverse-primary">
+              DEVELOPER API
+            </span>
+            <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-inverse-on-surface">
+              Built for developers.
+            </h2>
+            <p class="font-body-lg text-body-lg text-secondary-fixed-dim">
+              Integrate payment creation into your application with a straightforward API.
+            </p>
+            <div class="pt-2">
+              <a class="inline-flex items-center gap-2 font-body-sm text-body-sm font-medium text-inverse-primary hover:underline" href="#dashboard-showcase">
+                <span>Explore Integration</span>
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="rounded-xl border border-outline bg-on-background overflow-hidden">
+              <div class="flex items-center justify-between px-4 py-3 border-b border-outline">
+                <div class="flex items-center gap-2">
+                  <span class="font-code-sm text-code-sm text-inverse-primary">POST</span>
+                  <span class="font-code-sm text-code-sm text-inverse-on-surface">/api/v1/payments/</span>
+                </div>
+                <button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-outline font-label-md text-label-md text-inverse-on-surface hover:bg-inverse-surface transition-colors" id="copy-code-btn" type="button">
+                  <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                  <span id="copy-code-text">Copy</span>
+                </button>
+              </div>
+              <pre class="p-4 md:p-5 font-code-sm text-code-sm text-inverse-on-surface overflow-x-auto leading-relaxed" id="api-code-block"><code>curl -X POST https://swiftpay-2hae.onrender.com/api/v1/payments/ \
+  -H "X-Merchant-Key: sk_live_your_key" \
+  -H "Idempotency-Key: order_88412" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "amount": "45000.00",
+    "currency": "INR"
+  }'</code></pre>
+            </div>
+
+            <div class="rounded-xl border border-outline bg-on-background overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-outline flex items-center justify-between">
+                <span class="font-label-md text-label-md text-secondary-fixed-dim">201 Created — Sample Response</span>
+              </div>
+              <pre class="p-4 md:p-5 font-code-sm text-code-sm text-inverse-primary overflow-x-auto leading-relaxed"><code>{
+  "id": "98423f00-1122-4a88-9b22-000000000001",
+  "merchant_id": "e6b981ea-cfc7-4ffc-afaf-06dd0d79a275",
+  "amount": "45000.00",
+  "currency": "INR",
+  "status": "INITIATED",
+  "idempotency_key": "order_88412",
+  "created_at": "2027-01-01T08:00:00Z",
+  "updated_at": "2027-01-01T08:00:00Z"
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Dashboard Showcase Section -->
+    <section class="py-20 bg-surface-container-low border-b border-outline-variant" id="dashboard-showcase">
+      <div class="max-w-container-max mx-auto px-4 md:px-margin-page">
+        <div class="max-w-2xl mb-12">
+          <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-3">
+            See your payment activity clearly.
+          </h2>
+          <p class="font-body-lg text-body-lg text-secondary">
+            A unified merchant view with real-time balances, settlement metrics, and webhook delivery health.
+          </p>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 md:p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant">
+              <p class="font-label-md text-label-md text-secondary mb-1">Available Balance</p>
+              <p class="font-headline-md text-headline-md font-semibold text-on-surface">₹14,82,450.00</p>
+            </div>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant">
+              <p class="font-label-md text-label-md text-secondary mb-1">Pending Settlement</p>
+              <p class="font-headline-md text-headline-md font-semibold text-on-surface">₹2,15,800.00</p>
+            </div>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant">
+              <p class="font-label-md text-label-md text-secondary mb-1">Payment Count</p>
+              <p class="font-headline-md text-headline-md font-semibold text-on-surface">1,284</p>
+            </div>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant">
+              <p class="font-label-md text-label-md text-secondary mb-1">Success Rate</p>
+              <p class="font-headline-md text-headline-md font-semibold text-primary">99.4%</p>
+            </div>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant">
+              <p class="font-label-md text-label-md text-secondary mb-1">Webhook Delivery</p>
+              <p class="font-headline-md text-headline-md font-semibold text-on-surface">99.8%</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4 p-5 rounded-lg bg-surface border border-outline-variant flex flex-col justify-between">
+              <div>
+                <h3 class="font-body-sm text-body-sm font-medium text-on-surface mb-1">Seven-Day Volume</h3>
+                <p class="font-label-md text-label-md text-secondary mb-6">Settled &amp; pending INR volume</p>
+              </div>
+              <div class="flex items-end justify-between gap-2 h-36">
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div class="w-full bg-primary-fixed rounded-t h-16"></div>
+                  <span class="font-label-md text-label-md text-secondary">M</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div class="w-full bg-primary-fixed rounded-t h-24"></div>
+                  <span class="font-label-md text-label-md text-secondary">T</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div class="w-full bg-primary-fixed rounded-t h-20"></div>
+                  <span class="font-label-md text-label-md text-secondary">W</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div class="w-full bg-primary rounded-t h-32"></div>
+                  <span class="font-label-md text-label-md text-on-surface font-medium">T</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div class="w-full bg-primary-fixed rounded-t h-24"></div>
+                  <span class="font-label-md text-label-md text-secondary">F</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div class="w-full bg-primary-fixed rounded-t h-14"></div>
+                  <span class="font-label-md text-label-md text-secondary">S</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div class="w-full bg-primary-fixed rounded-t h-20"></div>
+                  <span class="font-label-md text-label-md text-secondary">S</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 border border-outline-variant rounded-lg overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface border-b border-outline-variant">
+                    <th class="py-3 px-4 font-label-md text-label-md text-secondary">Transaction ID</th>
+                    <th class="py-3 px-4 font-label-md text-label-md text-secondary">Method</th>
+                    <th class="py-3 px-4 font-label-md text-label-md text-secondary">Amount (INR)</th>
+                    <th class="py-3 px-4 font-label-md text-label-md text-secondary">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body-sm text-body-sm">
+                  <tr class="bg-surface-container-lowest">
+                    <td class="py-3.5 px-4"><span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-low text-on-surface">tx_98421a</span></td>
+                    <td class="py-3.5 px-4 text-secondary">UPI</td>
+                    <td class="py-3.5 px-4 font-medium text-on-surface">₹12,400.00</td>
+                    <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Successful</span></td>
+                  </tr>
+                  <tr class="bg-surface-container-lowest">
+                    <td class="py-3.5 px-4"><span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-low text-on-surface">tx_98420c</span></td>
+                    <td class="py-3.5 px-4 text-secondary">Card</td>
+                    <td class="py-3.5 px-4 font-medium text-on-surface">₹48,900.00</td>
+                    <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">Pending</span></td>
+                  </tr>
+                  <tr class="bg-surface-container-lowest">
+                    <td class="py-3.5 px-4"><span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-low text-on-surface">tx_98419d</span></td>
+                    <td class="py-3.5 px-4 text-secondary">NetBanking</td>
+                    <td class="py-3.5 px-4 font-medium text-on-surface">₹1,15,000.00</td>
+                    <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Successful</span></td>
+                  </tr>
+                  <tr class="bg-surface-container-lowest">
+                    <td class="py-3.5 px-4"><span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-low text-on-surface">tx_98418e</span></td>
+                    <td class="py-3.5 px-4 text-secondary">UPI</td>
+                    <td class="py-3.5 px-4 font-medium text-on-surface">₹6,250.00</td>
+                    <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Successful</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Final Call to Action -->
+    <section class="py-20 bg-inverse-surface text-inverse-on-surface" id="cta">
+      <div class="max-w-container-max mx-auto px-4 md:px-margin-page text-center">
+        <div class="max-w-2xl mx-auto space-y-6">
+          <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-inverse-on-surface">
+            Ready to simplify your payments?
+          </h2>
+          <p class="font-body-lg text-body-lg text-secondary-fixed-dim">
+            Create your SwiftPay merchant account and get started.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a class="inline-flex items-center justify-center px-6 py-3 rounded-lg font-body-sm text-body-sm font-medium text-on-primary bg-primary hover:bg-primary-container transition-colors" href="login.html?mode=register">
+              Get Started with SwiftPay
+            </a>
+            <a class="inline-flex items-center justify-center px-6 py-3 rounded-lg font-body-sm text-body-sm font-medium text-inverse-on-surface border border-outline hover:bg-on-background transition-colors" href="login.html">
+              Log In
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant py-12">
+    <div class="max-w-container-max mx-auto px-4 md:px-margin-page">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-outline-variant">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <img src="logo.svg" alt="" class="w-7 h-7 shrink-0" />
+            <span class="font-headline-md text-headline-md font-bold text-on-surface">SwiftPay</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-secondary">
+            A modern payment gateway built for merchants and developers.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-label-md text-label-md text-on-surface mb-3">Product</h3>
+          <ul class="space-y-2 font-body-sm text-body-sm text-secondary">
+            <li><a class="hover:text-primary transition-colors" href="#benefits">Payment Tracking</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#dashboard-showcase">Merchant Dashboard</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#how-it-works">How It Works</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-label-md text-label-md text-on-surface mb-3">Developers</h3>
+          <ul class="space-y-2 font-body-sm text-body-sm text-secondary">
+            <li><a class="hover:text-primary transition-colors" href="#developers">API Reference</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#developers">Integration Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-label-md text-label-md text-on-surface mb-3">Account</h3>
+          <ul class="space-y-2 font-body-sm text-body-sm text-secondary">
+            <li><a class="hover:text-primary transition-colors" href="login.html">Log In</a></li>
+            <li><a class="hover:text-primary transition-colors" href="login.html?mode=register">Get Started</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body-sm text-body-sm text-secondary">© 2026 SwiftPay</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    const copyBtn = document.getElementById('copy-code-btn');
+    const copyText = document.getElementById('copy-code-text');
+    const codeBlock = document.getElementById('api-code-block');
+
+    if (copyBtn && copyText && codeBlock) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(codeBlock.innerText);
+          copyText.textContent = 'Copied';
+          setTimeout(() => { copyText.textContent = 'Copy'; }, 2000);
+        } catch (err) {
+          copyText.textContent = 'Failed';
+          setTimeout(() => { copyText.textContent = 'Copy'; }, 2000);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

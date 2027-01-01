@@ -1,311 +1,265 @@
-<!DOCTYPE html><html lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>SwiftPay Merchant Dashboard</title>
-<link rel="icon" type="image/jpeg" href="favicon.jpg">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-        tailwind.config = {
-          darkMode: "class",
-          theme: {
-            extend: {
-              "colors": {
-                      "outline-variant": "#c2c6d6",
-                      "on-error": "#ffffff",
-                      "inverse-surface": "#2a313d",
-                      "on-secondary": "#ffffff",
-                      "on-secondary-fixed": "#141b2b",
-                      "on-surface": "#151c27",
-                      "outline": "#727785",
-                      "on-tertiary-fixed": "#311400",
-                      "on-secondary-fixed-variant": "#404758",
-                      "tertiary": "#924700",
-                      "primary-fixed": "#d8e2ff",
-                      "secondary-container": "#d9dff5",
-                      "surface-tint": "#005ac2",
-                      "on-background": "#151c27",
-                      "surface-container-high": "#e2e8f8",
-                      "secondary-fixed-dim": "#c0c6db",
-                      "on-tertiary-fixed-variant": "#723600",
-                      "inverse-primary": "#adc6ff",
-                      "on-error-container": "#93000a",
-                      "secondary": "#575e70",
-                      "on-primary-fixed": "#001a42",
-                      "tertiary-fixed-dim": "#ffb786",
-                      "on-tertiary": "#ffffff",
-                      "surface-container": "#e7eefe",
-                      "on-surface-variant": "#424754",
-                      "secondary-fixed": "#dce2f7",
-                      "on-tertiary-container": "#fffbff",
-                      "on-primary": "#ffffff",
-                      "on-secondary-container": "#5c6274",
-                      "tertiary-container": "#b75b00",
-                      "surface-container-highest": "#dce2f3",
-                      "surface-container-low": "#f0f3ff",
-                      "inverse-on-surface": "#ebf1ff",
-                      "surface-container-lowest": "#ffffff",
-                      "on-primary-container": "#fefcff",
-                      "error-container": "#ffdad6",
-                      "surface-dim": "#d3daea",
-                      "surface-bright": "#f9f9ff",
-                      "tertiary-fixed": "#ffdcc6",
-                      "on-primary-fixed-variant": "#004395",
-                      "primary-container": "#2170e4",
-                      "background": "#f9f9ff",
-                      "primary-fixed-dim": "#adc6ff",
-                      "primary": "#0058be",
-                      "surface-variant": "#dce2f3",
-                      "error": "#ba1a1a",
-                      "surface": "#f9f9ff"
-              },
-              "borderRadius": {
-                      "DEFAULT": "0.25rem",
-                      "lg": "0.5rem",
-                      "xl": "0.75rem",
-                      "full": "9999px"
-              },
-              "spacing": {
-                      "margin-page": "32px",
-                      "gutter": "24px",
-                      "stack-lg": "24px",
-                      "stack-md": "16px",
-                      "stack-sm": "8px",
-                      "container-max": "1280px",
-                      "unit": "4px"
-              },
-              "fontFamily": {
-                      "headline-lg-mobile": [
-                              "Hanken Grotesk"
-                      ],
-                      "headline-lg": [
-                              "Hanken Grotesk"
-                      ],
-                      "body-sm": [
-                              "Inter"
-                      ],
-                      "label-md": [
-                              "Inter"
-                      ],
-                      "headline-md": [
-                              "Hanken Grotesk"
-                      ],
-                      "body-lg": [
-                              "Inter"
-                      ],
-                      "display-lg": [
-                              "Hanken Grotesk"
-                      ],
-                      "code-sm": [
-                              "JetBrains Mono"
-                      ]
-              },
-              "fontSize": {
-                      "headline-lg-mobile": [
-                              "24px",
-                              {
-                                      "lineHeight": "32px",
-                                      "fontWeight": "600"
-                              }
-                      ],
-                      "headline-lg": [
-                              "32px",
-                              {
-                                      "lineHeight": "40px",
-                                      "letterSpacing": "-0.01em",
-                                      "fontWeight": "600"
-                              }
-                      ],
-                      "body-sm": [
-                              "14px",
-                              {
-                                      "lineHeight": "20px",
-                                      "fontWeight": "400"
-                              }
-                      ],
-                      "label-md": [
-                              "12px",
-                              {
-                                      "lineHeight": "16px",
-                                      "fontWeight": "500"
-                              }
-                      ],
-                      "headline-md": [
-                              "20px",
-                              {
-                                      "lineHeight": "28px",
-                                      "fontWeight": "500"
-                              }
-                      ],
-                      "body-lg": [
-                              "16px",
-                              {
-                                      "lineHeight": "24px",
-                                      "fontWeight": "400"
-                              }
-                      ],
-                      "display-lg": [
-                              "48px",
-                              {
-                                      "lineHeight": "56px",
-                                      "letterSpacing": "-0.02em",
-                                      "fontWeight": "600"
-                              }
-                      ],
-                      "code-sm": [
-                              "13px",
-                              {
-                                      "lineHeight": "20px",
-                                      "fontWeight": "400"
-                              }
-                      ]
-              }
-      },
-          },
-        }
-      </script>
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>SwiftPay — Merchant Overview</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/theme.js"></script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .ambient-card {
+      box-shadow: 0 2px 8px rgba(16, 28, 50, 0.04);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .ambient-card:hover {
+      box-shadow: 0 6px 16px rgba(16, 28, 50, 0.06);
+    }
+  </style>
 </head>
-<body class="bg-background text-on-surface font-body-lg antialiased min-h-screen overscroll-none">
-<!-- TopNavBar (Shared Component) -->
-<nav class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline full-width top-0 sticky z-50">
-<div class="flex justify-between items-center w-full px-margin-page py-4 max-w-container-max mx-auto">
-<div class="flex items-center gap-stack-lg">
-<a class="font-headline-lg text-headline-lg font-black text-primary dark:text-primary-fixed-dim tracking-tighter" href="#">SwiftPay</a>
-<div class="hidden md:flex gap-gutter ml-8">
-<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors cursor-pointer active:opacity-80 px-4 py-2 font-label-md text-label-md" href="#">Dashboard</a>
-<a class="text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors cursor-pointer active:opacity-80 px-4 py-2 rounded-lg font-label-md text-label-md" href="profile.html">Profile</a>
-</div>
-</div>
-<div class="flex items-center gap-stack-md">
-<!-- Trailing Icon Actions -->
-<button id="logout-btn" class="text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors p-2 rounded-full cursor-pointer active:opacity-80" title="Logout">
-<span class="material-symbols-outlined">logout</span>
-</button>
-
-</div>
-</div>
-</nav>
-<!-- Main Content Canvas -->
-<main class="max-w-container-max mx-auto px-margin-page py-4 space-y-stack-lg">
-<!-- Metrics Row -->
-<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-<!-- Metric Card 1 -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter hover:bg-surface-bright transition-colors">
-<p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-2">Available balance</p>
-<p class="font-headline-lg text-headline-lg text-on-surface" id="available-balance">--</p>
-</div>
-<!-- Metric Card 2 -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter hover:bg-surface-bright transition-colors">
-<p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-2">Pending settlement</p>
-<p class="font-headline-lg text-headline-lg text-on-surface" id="pending-balance">--</p>
-</div>
-<!-- Metric Card 3 -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter hover:bg-surface-bright transition-colors">
-<p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-2">Payment count</p>
-<p class="font-headline-lg text-headline-lg text-on-surface" id="payment-count">--</p>
-</div>
-<!-- Metric Card 4 -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter hover:bg-surface-bright transition-colors">
-<p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-2">Success rate</p>
-<p class="font-headline-lg text-headline-lg text-[#16a34a]" id="success-rate">--</p>
-</div>
-</section>
-<!-- Main Dashboard Area Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
-<!-- Left Column: Chart & Webhook -->
-<div class="lg:col-span-1 space-y-gutter">
-<!-- Bar Chart Placeholder -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter">
-<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">7-day volume trend</h3>
-<div id="volume-chart-container" class="w-full h-48 flex items-end justify-between gap-2 border-b border-outline-variant pb-2 relative group cursor-crosshair"></div>
-<div id="volume-chart-labels" class="flex justify-between mt-2 font-label-md text-label-md text-secondary"></div>
-</div>
-<!-- Webhook Strip -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex items-center justify-between">
-<div class="flex items-center gap-stack-sm">
-<span class="material-symbols-outlined text-secondary">webhook</span>
-<span class="font-body-sm text-body-sm text-on-surface">Webhook delivery</span>
-</div>
-<span id="webhook-rate" class="bg-[#dcfce7] text-[#166534] font-label-md text-label-md px-3 py-1 rounded-full whitespace-nowrap">--</span>
-</div>
-</div>
-<!-- Right Column: Payments Table -->
-<div class="lg:col-span-2 space-y-gutter">
-<!-- Filter bar removed -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-bright border-b border-outline-variant">
-<th class="p-4 font-label-md text-label-md text-secondary uppercase tracking-wider font-medium align-top">
-  Payment ID
-</th>
-<th class="p-4 font-label-md text-label-md text-secondary uppercase tracking-wider font-medium align-top">
-  Amount
-</th>
-<th class="p-4 font-label-md text-label-md text-secondary uppercase tracking-wider font-medium align-top">
-  Status
-</th>
-<th class="p-4 font-label-md text-label-md text-secondary uppercase tracking-wider font-medium align-top">
-  <div class="flex justify-between items-center w-full">
-    <span>Timestamp</span>
-    <button id="export-csv-btn" class="text-secondary hover:text-on-surface transition-colors" title="Export CSV">
-      <span class="material-symbols-outlined text-[18px]">download</span>
-    </button>
-  </div>
-</th>
-</tr>
-</thead>
-<tbody class="font-body-sm text-body-sm text-on-surface" id="payments-tbody">
-<tr id="table-empty" class="hidden"><td colspan="5" class="p-8 text-center text-secondary">No payments found.</td></tr>
-<tr id="table-loading" class="hidden"><td colspan="5" class="p-8 text-center text-secondary">Loading payments...</td></tr>
-</tbody>
-</table>
-</div>
-<div class="p-4 border-t border-outline-variant bg-surface-bright flex justify-between items-center font-body-sm text-body-sm text-secondary">
-<span class=""><span id="results-count">42 payments</span> | <span id="page-info">Page 1 of 5</span></span>
-<div class="flex gap-2">
-<button id="prev-page" class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container-lowest transition-colors disabled:opacity-50" disabled="">Previous</button>
-<button id="next-page" class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container-lowest transition-colors">Next</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</main>
-
-
-
-
-<!-- Export Modal -->
-<div id="export-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm flex items-center justify-center">
-    <div class="bg-surface-container-lowest p-6 rounded-xl shadow-lg w-full max-w-sm border border-outline-variant">
-        <div class="flex justify-between items-center mb-4">
-            <h3 class="font-headline-sm text-on-surface">Export CSV</h3>
-            <button id="close-export-modal-btn" class="material-symbols-outlined text-secondary hover:text-on-surface transition-colors">close</button>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="flex justify-between items-center w-full px-space-lg max-w-[1440px] mx-auto h-16">
+      <div class="flex items-center gap-6 h-full">
+        <a href="landingpage.html" class="flex items-center gap-2.5 group">
+          <img src="logo.svg" alt="" class="w-8 h-8 shrink-0 transition-transform group-hover:scale-105" />
+          <span class="font-title-lg text-title-lg text-primary font-bold tracking-tight">SwiftPay</span>
+        </a>
+        <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-2 h-full ml-4">
+          <a aria-current="page" class="px-3 border-b-2 border-[#2563EB] text-[#101C32] font-semibold font-label-lg text-label-lg transition-colors h-full flex items-center" href="dashboard.html">Overview</a>
+          <a class="px-3 border-b-2 border-transparent text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface transition-colors h-full flex items-center" href="profile.html">Business Profile</a>
+          <a class="px-3 border-b-2 border-transparent text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface transition-colors h-full flex items-center" href="account.html">Account</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <button aria-controls="portal-mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="md:hidden p-2 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container-low" id="portal-mobile-menu-btn" type="button">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+        <div class="flex items-center gap-2.5 pl-2 md:border-l border-outline-variant">
+          <div id="merchant-avatar" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center font-label-md text-label-md text-primary-container select-none" title="Merchant Account">SP</div>
         </div>
-        <p class="text-secondary font-body-sm mb-4">Select the date range for your export.</p>
-        <div class="flex flex-col gap-4">
-            <div class="flex flex-col gap-2">
-                <label class="font-label-md text-secondary">From Date</label>
-                <input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface transition-colors" id="export-start-date" type="date">
-            </div>
-            <div class="flex flex-col gap-2">
-                <label class="font-label-md text-secondary">To Date</label>
-                <input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface transition-colors" id="export-end-date" type="date">
-            </div>
-            <button id="confirm-export-btn" class="w-full bg-primary text-on-primary font-label-md text-label-md px-4 py-3 rounded-lg hover:opacity-90 transition-colors mt-2" type="button">Download CSV</button>
-        </div>
+        <button id="logout-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" title="Logout" type="button">
+          <span class="material-symbols-outlined text-[18px] shrink-0">logout</span>
+          <span class="hidden sm:inline">Logout</span>
+        </button>
+      </div>
     </div>
-</div>
+    <div id="portal-mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface-container-lowest px-space-lg py-3 space-y-1">
+      <a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg bg-surface-container-low text-primary-container" href="dashboard.html">Overview</a>
+      <a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low" href="profile.html">Business Profile</a>
+      <a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low" href="account.html">Account</a>
+    </div>
+  </header>
 
-<script src="js/api.js"></script>
-<script src="js/state.js"></script>
-<script src="js/components.js?v=2"></script>
-<script src="js/dashboard.js?v=2"></script>
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-space-lg lg:px-margin py-space-xl flex flex-col gap-space-xl">
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="font-headline-md text-headline-md text-primary-container tracking-tight">Merchant Overview</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Welcome back, <span id="merchant-name" class="text-on-surface font-medium">—</span></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-primary-container font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-200 active:scale-95" id="export-csv-btn" type="button">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <span class="font-label-lg text-label-lg text-on-surface-variant">Available Balance</span>
+          <div class="w-9 h-9 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary-container">
+            <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+          </div>
+        </div>
+        <div>
+          <div id="available-balance" class="font-mono-md text-headline-sm text-primary-container font-semibold tracking-tight tabular-nums">--</div>
+          <div class="mt-2 font-body-sm text-body-sm text-on-surface-variant">Settled funds ready</div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <span class="font-label-lg text-label-lg text-on-surface-variant">Pending Settlement</span>
+          <div class="w-9 h-9 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary-container">
+            <span class="material-symbols-outlined text-[20px]">schedule</span>
+          </div>
+        </div>
+        <div>
+          <div id="pending-balance" class="font-mono-md text-headline-sm text-primary-container font-semibold tracking-tight tabular-nums">--</div>
+          <div class="mt-2 font-body-sm text-body-sm text-on-surface-variant">Awaiting capture or settlement</div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <span class="font-label-lg text-label-lg text-on-surface-variant">Payment Count</span>
+          <div class="w-9 h-9 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary-container">
+            <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+          </div>
+        </div>
+        <div>
+          <div id="payment-count" class="font-mono-md text-headline-sm text-primary-container font-semibold tracking-tight tabular-nums">--</div>
+          <div class="mt-2 font-body-sm text-body-sm text-on-surface-variant">Total recorded transactions</div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <span class="font-label-lg text-label-lg text-on-surface-variant">Success Rate</span>
+          <div class="w-9 h-9 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined text-[20px]">check_circle</span>
+          </div>
+        </div>
+        <div>
+          <div id="success-rate" class="font-mono-md text-headline-sm text-primary-container font-semibold tracking-tight tabular-nums">--</div>
+          <div class="mt-2 font-body-sm text-body-sm text-on-surface-variant">Captured &amp; settled ratio</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart & Webhook Card -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+      <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card flex flex-col justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="font-title-lg text-title-lg text-primary-container font-semibold">7-Day Payment Volume</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Daily non-failed volume from recent payments</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+            <span class="font-label-md text-label-md text-on-surface-variant">Gross Volume</span>
+          </div>
+        </div>
+        <div class="relative h-64 flex flex-col justify-end pt-8">
+          <div class="absolute inset-0 top-8 bottom-8 flex flex-col justify-between pointer-events-none">
+            <div class="border-b border-outline-variant/40 w-full"></div>
+            <div class="border-b border-outline-variant/40 w-full"></div>
+            <div class="border-b border-outline-variant/40 w-full"></div>
+            <div class="border-b border-outline-variant/60 w-full"></div>
+          </div>
+          <div class="relative z-10 grid grid-cols-7 gap-3 sm:gap-6 items-end h-48 px-2" id="volume-chart-container"></div>
+          <div class="grid grid-cols-7 gap-3 sm:gap-6 px-2 pt-3 text-center font-label-md text-label-md text-on-surface-variant" id="volume-chart-labels"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card flex flex-col justify-between gap-6">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="font-title-lg text-title-lg text-primary-container font-semibold">Webhook Delivery</h2>
+            <span id="webhook-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+              Checking...
+            </span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Real-time event dispatch configuration</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/70 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Webhook Status</div>
+            <div id="webhook-rate" class="font-mono-md text-title-md text-primary-container font-semibold mt-0.5 truncate">--</div>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">webhook</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant shrink-0">Primary Endpoint</span>
+            <span id="webhook-endpoint-display" class="font-mono-sm text-mono-sm text-primary-container truncate">Not configured</span>
+          </div>
+          <div class="pt-2 border-t border-outline-variant/60 flex justify-end">
+            <a href="account.html" class="font-label-md text-label-md text-secondary hover:underline inline-flex items-center gap-1">
+              <span>Configure in Account</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Payments Table -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-xl ambient-card overflow-hidden">
+      <div class="px-space-lg py-5 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-title-lg text-title-lg text-primary-container font-semibold">Recent Payments</h2>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Click any row to inspect its payment journey timeline</p>
+        </div>
+        <span id="results-count" class="font-mono-sm text-mono-sm text-on-surface-variant">0 payments</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-variant bg-surface-container-low/50">
+              <th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant">Payment ID</th>
+              <th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant text-right">Amount</th>
+              <th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant">Status</th>
+              <th class="px-4 py-3.5 font-label-md text-label-md text-on-surface-variant text-right">Timestamp</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant" id="payments-tbody"></tbody>
+        </table>
+        <div id="table-empty" class="hidden p-10 text-center text-on-surface-variant font-body-md">No payments found yet.</div>
+        <div id="table-loading" class="hidden p-10 text-center text-on-surface-variant font-body-md">Loading payments...</div>
+      </div>
+      <div class="px-space-lg py-4 border-t border-outline-variant flex items-center justify-between">
+        <span id="page-info" class="font-body-sm text-body-sm text-on-surface-variant">Page 1 of 1</span>
+        <div class="flex items-center gap-2">
+          <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low disabled:opacity-40 transition-all duration-200 active:scale-95" id="prev-page" type="button" disabled="">
+            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+            <span>Previous</span>
+          </button>
+          <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary-container font-label-md text-label-md hover:bg-surface-container-low disabled:opacity-40 transition-all duration-200 active:scale-95" id="next-page" type="button" disabled="">
+            <span>Next</span>
+            <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full max-w-[1440px] mx-auto px-space-lg lg:px-margin py-6 border-t border-outline-variant/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-on-surface-variant font-body-sm text-body-sm mt-auto">
+    <span>© 2026 SwiftPay</span>
+    <span>High-Precision Treasury &amp; Instant Payments</span>
+  </footer>
+
+  <!-- Export CSV Modal -->
+  <div id="export-modal" class="hidden fixed inset-0 z-50 bg-on-background/40 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-xl w-full max-w-sm border border-outline-variant">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-headline-sm text-title-lg text-on-surface font-semibold">Export CSV</h3>
+        <button id="close-export-modal-btn" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <p class="text-on-surface-variant font-body-md text-body-md mb-4">Select an optional date range for your payments export.</p>
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface" for="export-start-date">From Date</label>
+          <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none bg-surface-container-lowest font-body-md text-body-md text-on-surface transition-colors" id="export-start-date" type="date" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface" for="export-end-date">To Date</label>
+          <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none bg-surface-container-lowest font-body-md text-body-md text-on-surface transition-colors" id="export-end-date" type="date" />
+        </div>
+        <button id="confirm-export-btn" class="w-full bg-secondary hover:bg-secondary-container text-on-secondary font-label-lg text-label-lg px-4 py-3 rounded-xl transition-colors mt-1" type="button">Download CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/dashboard.js"></script>
 </body>
 </html>

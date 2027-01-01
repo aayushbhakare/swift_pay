@@ -1,6 +1,7 @@
 
-const API_ORIGIN = ['127.0.0.1', 'localhost'].includes(window.location.hostname)
-    ? ''
+const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+const API_ORIGIN = isLocalHost
+    ? (window.location.port === '5500' ? `http://${window.location.hostname}:8000` : '')
     : 'https://swiftpay-2hae.onrender.com';
 
 const SwiftPayAPI = {
@@ -24,7 +25,7 @@ const SwiftPayAPI = {
         const isPublicAuth = ['/auth/login/', '/auth/google/', '/auth/register/'].includes(endpoint);
         if (res.status === 401 && !isPublicAuth) {
             this.clearToken();
-            window.location.href = 'landingpage.html';
+            window.location.href = 'login.html';
             throw new Error('UNAUTHORIZED');
         }
         if (!res.ok) {

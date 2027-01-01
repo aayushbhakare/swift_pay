@@ -1,301 +1,291 @@
-<!DOCTYPE html><html class="light" lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Profile Settings - SwiftPay</title>
-<link rel="icon" type="image/jpeg" href="favicon.jpg">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "outline-variant": "#c2c6d6",
-                        "on-error": "#ffffff",
-                        "inverse-surface": "#2a313d",
-                        "on-secondary": "#ffffff",
-                        "on-secondary-fixed": "#141b2b",
-                        "on-surface": "#151c27",
-                        "outline": "#727785",
-                        "on-tertiary-fixed": "#311400",
-                        "on-secondary-fixed-variant": "#404758",
-                        "tertiary": "#924700",
-                        "primary-fixed": "#d8e2ff",
-                        "secondary-container": "#d9dff5",
-                        "surface-tint": "#005ac2",
-                        "on-background": "#151c27",
-                        "surface-container-high": "#e2e8f8",
-                        "secondary-fixed-dim": "#c0c6db",
-                        "on-tertiary-fixed-variant": "#723600",
-                        "inverse-primary": "#adc6ff",
-                        "on-error-container": "#93000a",
-                        "secondary": "#575e70",
-                        "on-primary-fixed": "#001a42",
-                        "tertiary-fixed-dim": "#ffb786",
-                        "on-tertiary": "#ffffff",
-                        "surface-container": "#e7eefe",
-                        "on-surface-variant": "#424754",
-                        "secondary-fixed": "#dce2f7",
-                        "on-tertiary-container": "#fffbff",
-                        "on-primary": "#ffffff",
-                        "on-secondary-container": "#5c6274",
-                        "tertiary-container": "#b75b00",
-                        "surface-container-highest": "#dce2f3",
-                        "surface-container-low": "#f0f3ff",
-                        "inverse-on-surface": "#ebf1ff",
-                        "surface-container-lowest": "#ffffff",
-                        "on-primary-container": "#fefcff",
-                        "error-container": "#ffdad6",
-                        "surface-dim": "#d3daea",
-                        "surface-bright": "#f9f9ff",
-                        "tertiary-fixed": "#ffdcc6",
-                        "on-primary-fixed-variant": "#004395",
-                        "primary-container": "#2170e4",
-                        "background": "#f9f9ff",
-                        "primary-fixed-dim": "#adc6ff",
-                        "primary": "#0058be",
-                        "surface-variant": "#dce2f3",
-                        "error": "#ba1a1a",
-                        "surface": "#f9f9ff"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-page": "32px",
-                        "gutter": "24px",
-                        "stack-lg": "24px",
-                        "stack-md": "16px",
-                        "stack-sm": "8px",
-                        "container-max": "1280px",
-                        "unit": "4px"
-                    },
-                    "fontFamily": {
-                        "headline-lg-mobile": ["Hanken Grotesk"],
-                        "headline-lg": ["Hanken Grotesk"],
-                        "body-sm": ["Inter"],
-                        "label-md": ["Inter"],
-                        "headline-md": ["Hanken Grotesk"],
-                        "body-lg": ["Inter"],
-                        "display-lg": ["Hanken Grotesk"],
-                        "code-sm": ["JetBrains Mono"]
-                    },
-                    "fontSize": {
-                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
-                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
-                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
-                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-                        "code-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }]
-                    }
-                }
-            }
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-    </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Business Profile — SwiftPay Merchant Portal</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/theme.js"></script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
 </head>
-<body class="bg-background text-on-background min-h-screen font-body-lg text-body-lg overscroll-none">
-<!-- TopNavBar -->
-<nav class="bg-surface-container-lowest dark:bg-inverse-surface w-full sticky top-0 z-50 border-b border-outline-variant dark:border-outline">
-<div class="flex justify-between items-center w-full px-margin-page py-4 max-w-container-max mx-auto">
-<div class="flex items-center gap-gutter">
-<a class="font-headline-lg text-headline-lg font-black text-primary dark:text-primary-fixed-dim tracking-tighter" href="#">SwiftPay</a>
-<div class="hidden md:flex gap-gutter ml-8">
-<a class="text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors cursor-pointer active:opacity-80 px-4 py-2 rounded-lg font-label-md text-label-md" href="dashboard.html">Dashboard</a>
-<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors cursor-pointer active:opacity-80 px-4 py-2 font-label-md text-label-md" href="#">Profile</a>
-</div>
-</div>
-<div class="flex items-center gap-stack-md">
-<button class="text-secondary hover:bg-surface-container-low transition-colors p-2 rounded-full cursor-pointer active:opacity-80">
-<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
-</button>
-</div>
-</div>
-</nav>
-<!-- Main Content -->
-<main class="max-w-container-max mx-auto px-margin-page py-4">
-<div class="mb-8">
-<h1 class="font-headline-lg text-headline-lg text-on-surface">Profile Settings</h1>
-<p class="font-body-lg text-body-lg text-secondary mt-2">Manage your business details and developer integrations.</p>
-</div>
-<!-- Single Large Card Container -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
-<!-- Section 1: Business details -->
-<div class="p-8 border-b border-outline-variant">
-<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Business details</h2>
-<form id="profile-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-<div class="flex flex-col gap-unit md:col-span-2">
-<label class="font-label-md text-label-md text-on-surface" for="email-address">Email address</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-variant font-body-sm text-body-sm text-secondary transition-colors cursor-not-allowed" id="email-address" type="email" readonly>
-</div>
-<div class="flex flex-col gap-unit md:col-span-2">
-<div class="flex justify-between items-center">
-<label class="font-label-md text-label-md text-on-surface" for="phone-number">Phone number</label>
-<span id="phone-status-badge" class="hidden font-label-sm text-label-sm px-2 py-1 bg-green-100 text-green-800 rounded">Verified</span>
-</div>
-<div class="flex gap-4">
-<input class="flex-1 px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface transition-colors" id="phone-number" type="tel" maxlength="10" placeholder="e.g. 987XXXXXXX">
-<button id="verify-phone-btn" class="bg-white border border-outline-variant text-on-surface font-label-md text-label-md px-4 py-3 rounded-lg hover:bg-surface-container-low transition-colors whitespace-nowrap" type="button">Verify</button>
-</div>
-</div>
-<div class="flex flex-col gap-unit">
-<label class="font-label-md text-label-md text-on-surface" for="business-name">Business name</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface transition-colors" id="business-name" type="text" value="" placeholder="Your Business Name">
-</div>
-<div class="flex flex-col gap-unit">
-<label class="font-label-md text-label-md text-on-surface" for="business-type">Business type</label>
-<select class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface appearance-none transition-colors" id="business-type">
-<option value="private-limited">Private Limited</option>
-<option value="proprietorship">Sole Proprietorship</option>
-<option value="partnership">Partnership</option>
-<option value="llp">LLP</option>
-</select>
-</div>
-<div class="flex flex-col gap-unit">
-<label class="font-label-md text-label-md text-on-surface" for="pan">PAN</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface uppercase transition-colors" id="pan" type="text" value="" placeholder="e.g. ABCDE1234F">
-</div>
-<div class="flex flex-col gap-unit">
-<div class="flex justify-between items-center">
-<label class="font-label-md text-label-md text-on-surface" for="gst">GST number</label>
-<span class="font-body-sm text-body-sm text-secondary">Optional</span>
-</div>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface uppercase transition-colors" id="gst" placeholder="Enter GST number" type="text">
-</div>
-<div class="flex flex-col gap-unit md:col-span-2 mt-4 border-t border-outline-variant pt-4">
-<h3 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-2">Bank Details</h3>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter"><div class="flex flex-col gap-unit">
-<label class="font-label-md text-label-md text-on-surface" for="bank-name">Bank name</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface transition-colors" id="bank-name" type="text" placeholder="Enter bank name">
-</div>
-<div class="flex flex-col gap-unit">
-<label class="font-label-md text-label-md text-on-surface" for="holder-name">Account holder name</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface transition-colors" id="holder-name" type="text" placeholder="Enter holder name">
-</div>
-<div class="flex flex-col gap-unit">
-<label class="font-label-md text-label-md text-on-surface" for="account-number">Bank account number</label>
-<div class="relative w-full">
-  <input class="w-full px-4 py-3 pr-12 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface transition-colors font-code-sm" id="account-number" type="password" placeholder="Enter account number">
-  <button id="toggle-account-btn" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-secondary hover:text-on-surface transition-colors flex items-center justify-center" aria-label="Toggle account number visibility">
-    <span class="material-symbols-outlined text-[20px]">visibility</span>
-  </button>
-</div>
-</div>
-<div class="flex flex-col gap-unit">
-<label class="font-label-md text-label-md text-on-surface" for="ifsc">IFSC code</label>
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface uppercase transition-colors font-code-sm" id="ifsc" type="text" value="" placeholder="e.g. HDFC0001234">
-</div></div>
-</div>
-<div class="flex flex-col gap-unit md:col-span-2">
-<label class="font-label-md text-label-md text-on-surface" for="address">Business address</label>
-<textarea class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-body-sm text-body-sm text-on-surface transition-colors resize-none" id="address" rows="3" placeholder="Enter your business address"></textarea>
-</div>
-<div class="md:col-span-2 flex justify-end mt-4">
-<button id="save-profile-btn" class="bg-gray-900 text-white font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors" type="button">Save changes</button>
-</div>
-</form>
-</div>
-<!-- Section 2: Developer settings -->
-<div class="p-8 bg-surface-bright">
-<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Developer settings</h2>
-<div class="flex flex-col gap-stack-lg">
-<div class="flex flex-col gap-unit">
-<label class="font-label-md text-label-md text-on-surface" for="webhook">Webhook URL</label>
-<p class="font-body-sm text-body-sm text-secondary mb-2">We will send real-time event notifications to this endpoint.</p>
-<div class="flex gap-4">
-<input class="flex-1 px-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-code-sm text-code-sm text-on-surface transition-colors" id="webhook" type="url" value="" placeholder="e.g. https://api.yourdomain.com/webhooks/swiftpay">
-<button class="bg-white border border-outline-variant text-on-surface font-label-md text-label-md px-4 py-3 rounded-lg hover:bg-surface-container-low transition-colors whitespace-nowrap">Test</button>
-</div>
-</div>
-<div class="border border-outline-variant rounded-lg p-6 bg-surface-container-lowest mt-4">
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-<div>
-<h3 class="font-label-md text-label-md text-on-surface font-semibold">Live API keys</h3>
-<p class="font-body-sm text-body-sm text-secondary mt-1">Use these keys to authenticate API requests from your server.</p>
-</div>
-<button id="generate-key-btn" class="bg-white border border-outline-variant text-on-surface font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-container-low transition-colors flex items-center gap-2 whitespace-nowrap">
-<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
-Generate API key
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</main>
-
-<!-- API Key Modal -->
-<div id="phone-otp-section" class="hidden fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm flex items-center justify-center">
-    <div class="bg-surface-container-lowest p-6 rounded-xl shadow-lg w-full max-w-sm border border-outline-variant">
-        <div class="flex justify-between items-center mb-4">
-            <h3 class="font-headline-sm text-on-surface">Enter Verification Code</h3>
-            <button id="close-otp-modal-btn" class="material-symbols-outlined text-secondary hover:text-on-surface transition-colors">close</button>
-        </div>
-        <p class="text-secondary font-body-sm mb-4">We sent a 6-digit code to your phone number.</p>
-        <div class="flex flex-col gap-4">
-            <input class="w-full px-4 py-3 text-center tracking-[0.5em] rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none bg-surface-container-lowest font-headline-sm text-on-surface transition-colors" id="phone-otp-input" type="text" maxlength="6" placeholder="------">
-            <button id="submit-phone-otp-btn" class="w-full bg-primary text-on-primary font-label-md text-label-md px-4 py-3 rounded-lg hover:opacity-90 transition-colors" type="button">Verify OTP</button>
-        </div>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="flex justify-between items-center w-full px-space-lg max-w-7xl mx-auto h-16">
+      <div class="flex items-center gap-8 h-full">
+        <a href="landingpage.html" class="flex items-center gap-2.5 group">
+          <img src="logo.svg" alt="" class="w-8 h-8 shrink-0 transition-transform group-hover:scale-105" />
+          <span class="font-title-lg text-title-lg text-primary font-bold tracking-tight leading-none">SwiftPay</span>
+        </a>
+        <nav aria-label="Top Navigation" class="hidden md:flex items-center gap-6 h-full">
+          <a class="inline-flex items-center h-full border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" href="dashboard.html">Overview</a>
+          <a aria-current="page" class="inline-flex items-center h-full border-b-2 border-[#2563EB] text-[#101C32] font-semibold font-label-lg text-label-lg transition-colors" href="profile.html">Business Profile</a>
+          <a class="inline-flex items-center h-full border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" href="account.html">Account</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <button aria-controls="portal-mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="md:hidden p-2 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container-low" id="portal-mobile-menu-btn" type="button">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+        <div id="merchant-avatar" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center font-label-md text-label-md text-primary-container select-none" title="Merchant Account">SP</div>
+        <button id="logout-btn" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg active:scale-95 transition-all duration-200" title="Logout" type="button">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+          <span class="hidden sm:inline">Logout</span>
+        </button>
+      </div>
     </div>
-</div>
-
-<div id="api-key-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm flex items-center justify-center">
-    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 max-w-lg w-full mx-4 shadow-2xl">
-        <div class="flex justify-between items-start mb-6">
-            <div>
-                <h2 class="font-headline-md text-headline-md text-on-surface">API Keys Generated</h2>
-                <p class="font-body-sm text-body-sm text-secondary mt-1">Please copy your Key Secret now. You will not be able to see it again!</p>
-            </div>
-            <button id="close-modal-btn" class="text-secondary hover:text-on-surface transition-colors">
-                <span class="material-symbols-outlined text-[24px]">close</span>
-            </button>
-        </div>
-        
-        <div class="space-y-4">
-            <div class="flex flex-col gap-unit">
-                <label class="font-label-md text-label-md text-on-surface">Key ID</label>
-                <div class="flex items-center gap-2">
-                    <input id="modal-key-id" type="text" readonly class="flex-1 px-4 py-3 rounded-lg border border-outline-variant bg-surface-variant font-code-sm text-code-sm text-on-surface cursor-default">
-                    <button id="copy-key-id" class="p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-colors text-secondary hover:text-on-surface">
-                        <span class="material-symbols-outlined text-[20px]">content_copy</span>
-                    </button>
-                </div>
-            </div>
-            
-            <div class="flex flex-col gap-unit">
-                <label class="font-label-md text-label-md text-on-surface">API Key Secret</label>
-                <div class="flex items-center gap-2">
-                    <input id="modal-key-secret" type="text" readonly class="flex-1 px-4 py-3 rounded-lg border border-outline-variant bg-surface-variant font-code-sm text-code-sm text-on-surface cursor-default">
-                    <button id="copy-key-secret" class="p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-colors text-secondary hover:text-on-surface">
-                        <span class="material-symbols-outlined text-[20px]">content_copy</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-        
-        <div class="mt-8 flex justify-end">
-            <button id="done-modal-btn" class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:opacity-90 transition-colors w-full">I have saved my Key Secret</button>
-        </div>
+    <div id="portal-mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface-container-lowest px-space-lg py-3 space-y-1">
+      <a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low" href="dashboard.html">Overview</a>
+      <a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg bg-surface-container-low text-primary-container" href="profile.html">Business Profile</a>
+      <a class="block px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low" href="account.html">Account</a>
     </div>
-</div>
+  </header>
 
+  <main class="flex-1 w-full mx-auto px-space-lg py-space-xl max-w-7xl">
+    <div class="mb-space-xl">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline-md text-headline-md text-on-background">Business Profile</h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">
+            Manage your business details, registration, and settlement bank account.
+          </p>
+        </div>
+        <div class="text-right hidden sm:block">
+          <span class="font-label-md text-label-md text-on-surface-variant block">Active Entity</span>
+          <span id="active-entity-name" class="font-title-md text-title-md text-on-background">—</span>
+        </div>
+      </div>
+    </div>
 
+    <!-- Inline Status Banner -->
+    <div class="hidden mb-space-lg flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-tertiary-fixed/70 border border-tertiary-fixed-dim text-on-tertiary-fixed transition-all duration-200" id="profile-status-banner" role="status">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[20px] text-on-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        <p id="profile-status-banner-text" class="font-label-lg text-label-lg">Business profile details are up to date and ready for API key generation.</p>
+      </div>
+      <button aria-label="Dismiss notification" class="p-1 rounded-lg hover:bg-tertiary-fixed text-on-tertiary-fixed-variant" id="dismiss-banner-btn" type="button">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
 
+    <form class="flex flex-col gap-space-lg" id="profile-form">
+      <!-- 1. Business Information -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-[0_2px_8px_rgba(16,28,50,0.04)]">
+        <div class="pb-space-md mb-space-lg border-b border-outline-variant/60">
+          <h2 class="font-headline-sm text-headline-sm text-on-background">Business Information</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Public-facing identity and verified merchant contact details.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="business-name">
+              Business Name <span class="text-error">*</span>
+            </label>
+            <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-background focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="business-name" placeholder="Your Business Name" required="" type="text" />
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Displayed to customers during checkout.</p>
+          </div>
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="trading-name">
+              Trading Name
+            </label>
+            <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-background focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="trading-name" placeholder="Brand or storefront name (optional)" type="text" />
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Public brand name if different from legal name.</p>
+          </div>
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="email-address">
+              Account Email
+            </label>
+            <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-low/70 border border-outline-variant font-body-md text-body-md text-on-surface-variant cursor-not-allowed focus:outline-none" id="email-address" readonly="" type="email" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block font-label-lg text-label-lg text-on-background" for="phone-number">
+                Phone Number
+              </label>
+              <span id="phone-status-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">Verified</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input class="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono-md text-mono-md text-on-background focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="phone-number" maxlength="15" placeholder="e.g. 987XXXXXXX" type="tel" />
+              <button id="verify-phone-btn" class="min-h-[44px] px-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-primary-container font-label-lg text-label-lg hover:bg-surface-container-low active:scale-95 transition-all whitespace-nowrap" type="button">Verify</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<script src="js/components.js?v=5"></script>
-<script src="js/api.js?v=5"></script>
-<script src="js/profile.js?v=6"></script>
+      <!-- 2. Business Registration Details -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-[0_2px_8px_rgba(16,28,50,0.04)]">
+        <div class="pb-space-md mb-space-lg border-b border-outline-variant/60">
+          <h2 class="font-headline-sm text-headline-sm text-on-background">Business Registration Details</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Official tax and incorporation records for compliance and invoicing.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+          <div class="md:col-span-2">
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="business-type">
+              Entity Type
+            </label>
+            <select class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-background focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="business-type">
+              <option value="private_limited">Private Limited</option>
+              <option value="proprietorship">Sole Proprietorship</option>
+              <option value="partnership">Partnership</option>
+              <option value="llp">LLP</option>
+            </select>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block font-label-lg text-label-lg text-on-background" for="gst">
+                GSTIN / Tax ID
+              </label>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Optional</span>
+            </div>
+            <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono-md text-mono-md text-on-background uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="gst" placeholder="e.g. 22AAAAA0000A1Z5" type="text" />
+          </div>
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="pan">
+              PAN Number
+            </label>
+            <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono-md text-mono-md text-on-background uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="pan" placeholder="e.g. ABCDE1234F" type="text" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="address">
+              Business Address
+            </label>
+            <textarea class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-background focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors resize-none" id="address" placeholder="Enter your registered business address" rows="3"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Bank Account Information -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-[0_2px_8px_rgba(16,28,50,0.04)]">
+        <div class="pb-space-md mb-space-lg border-b border-outline-variant/60 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-headline-sm text-headline-sm text-on-background">Bank Account Information</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Primary settlement account for merchant payouts.</p>
+          </div>
+          <span id="bank-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+            <span class="material-symbols-outlined text-[14px]">account_balance</span>
+            <span id="bank-status-text">Pending Details</span>
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="bank-name">
+              Bank Name
+            </label>
+            <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-background focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="bank-name" placeholder="Enter bank name" type="text" />
+          </div>
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="holder-name">
+              Account Holder Name
+            </label>
+            <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-background focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="holder-name" placeholder="Enter account holder name" type="text" />
+          </div>
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="account-number">
+              Account Number
+            </label>
+            <div class="relative">
+              <input class="w-full min-h-[44px] pl-3.5 pr-11 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono-md text-mono-md text-on-background tracking-wider focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="account-number" placeholder="9–18 digit account number" type="password" />
+              <button aria-label="Toggle account number visibility" class="absolute inset-y-0 right-0 px-3 flex items-center text-on-surface-variant hover:text-on-background transition-colors" id="toggle-account-btn" type="button">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Click the eye icon to toggle account number visibility.</p>
+          </div>
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="ifsc">
+              IFSC Code
+            </label>
+            <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono-md text-mono-md text-on-background uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors" id="ifsc" placeholder="e.g. HDFC0001234" type="text" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Account Details -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-[0_2px_8px_rgba(16,28,50,0.04)]">
+        <div class="pb-space-md mb-space-lg border-b border-outline-variant/60">
+          <h2 class="font-headline-sm text-headline-sm text-on-background">Account Details</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">System identifiers and API readiness status.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg items-start">
+          <div>
+            <label class="block font-label-lg text-label-lg text-on-background mb-1.5" for="merchant-id">
+              Merchant ID
+            </label>
+            <div class="flex items-center gap-2">
+              <input class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant font-mono-md text-mono-md text-on-surface-variant cursor-default focus:outline-none" id="merchant-id" readonly="" type="text" value="—" />
+              <button aria-label="Copy Merchant ID" class="min-h-[44px] px-3.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-background hover:bg-surface-container-low active:scale-95 transition-all flex items-center gap-1.5 font-label-md text-label-md shrink-0" id="copy-merchant-id-btn" type="button">
+                <span class="material-symbols-outlined text-[18px]">content_copy</span>
+                <span id="copy-merchant-label">Copy</span>
+              </button>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Read-only unique identifier for your merchant account.</p>
+          </div>
+          <div>
+            <span class="block font-label-lg text-label-lg text-on-background mb-1.5">
+              API Key &amp; Webhook Setup
+            </span>
+            <div class="min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-container-low/40 border border-outline-variant flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span id="profile-api-dot" class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+                <span id="profile-api-status-text" class="font-label-lg text-label-lg text-on-background">Checking...</span>
+              </div>
+              <a href="account.html" class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md hover:opacity-90">
+                Manage Keys →
+              </a>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Generate live API credentials and configure webhooks on the Account page.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Action Bar -->
+      <div class="flex items-center justify-end gap-3 pt-space-sm pb-space-md">
+        <button id="cancel-profile-btn" class="px-5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest text-primary-container font-label-lg text-label-lg hover:bg-surface-container-low active:scale-95 transition-all duration-200" type="button">
+          Cancel
+        </button>
+        <button id="save-profile-btn" class="px-6 py-2.5 rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-secondary-container active:scale-95 transition-all duration-200 shadow-sm disabled:opacity-60" type="button">
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="border-t border-outline-variant/60 bg-surface-container-lowest py-space-md px-space-lg mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <span class="font-body-sm text-body-sm text-on-surface-variant">© 2026 SwiftPay</span>
+      <div class="flex items-center gap-6 font-body-sm text-body-sm text-on-surface-variant">
+        <a class="hover:text-on-background transition-colors" href="dashboard.html">Overview</a>
+        <a class="hover:text-on-background transition-colors" href="account.html">Account</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Phone OTP Modal -->
+  <div id="phone-otp-section" class="hidden fixed inset-0 z-50 bg-on-background/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-xl w-full max-w-sm border border-outline-variant">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-headline-sm text-title-lg text-on-surface font-semibold">Enter Verification Code</h3>
+        <button id="close-otp-modal-btn" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <p class="text-on-surface-variant font-body-md text-body-md mb-4">We sent a 6-digit code to your phone number.</p>
+      <div class="flex flex-col gap-4">
+        <input class="w-full px-4 py-3 text-center tracking-[0.5em] rounded-xl border border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none bg-surface-container-lowest font-mono-md text-title-lg text-on-surface transition-colors" id="phone-otp-input" maxlength="6" placeholder="------" type="text" />
+        <button id="submit-phone-otp-btn" class="w-full bg-secondary hover:bg-secondary-container text-on-secondary font-label-lg text-label-lg px-4 py-3 rounded-xl transition-colors" type="button">Verify OTP</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/components.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
 </body>
 </html>
