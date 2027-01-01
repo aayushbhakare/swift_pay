@@ -61,6 +61,42 @@ def generate_api_key(request):
 
 from rest_framework import generics
 from rest_framework.exceptions import PermissionDenied
+from swiftpay.webhooks.models import OutboxStatus, WebhookOutbox
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def get_webhook_summary(request):
+    try:
+        merchant = request.user.merchant
+    except Merchant.DoesNotExist:
+        return Response({"error": "No merchant associated with this user."}, status=status.HTTP_403_FORBIDDEN)
+
+    qs = WebhookOutbox.objects.filter(merchant=merchant).order_by('-created_at')
+    delivered = qs.filter(status=OutboxStatus.DELIVERED).count()
+    failed = qs.filter(status=OutboxStatus.FAILED).count()
+    attempted = delivered + failed
+    delivery_rate = round((delivered / attempted) * 100, 1) if attempted > 0 else None
+
+    recent = [
+        {
+            "id": str(item.id),
+            "event_type": item.event_type,
+            "target_url": item.target_url,
+            "status": item.status,
+            "last_error": item.last_error,
+            "created_at": item.created_at.isoformat(),
+        }
+        for item in qs[:5]
+    ]
+    return Response({
+        "configured_url": merchant.webhook_url,
+        "total": qs.count(),
+        "delivered": delivered,
+        "failed": failed,
+        "delivery_rate": delivery_rate,
+        "recent": recent,
+    })
 
 class MerchantProfileView(generics.RetrieveUpdateAPIView):
     permission_classes = [IsAuthenticated]

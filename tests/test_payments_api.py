@@ -177,3 +177,35 @@ def test_webhook_dispatcher_signs_hmac_and_blocks_loopback(monkeypatch, settings
     assert dispatch_webhook_outbox(bad_outbox.id) is False
     bad_outbox.refresh_from_db()
     assert bad_outbox.status == OutboxStatus.FAILED
+
+
+@pytest.mark.django_db
+def test_merchant_webhook_summary_endpoint(api_client, merchant_with_api_key):
+    from rest_framework_simplejwt.tokens import RefreshToken
+    from swiftpay.webhooks.models import OutboxStatus
+
+    merchant, _, _ = merchant_with_api_key
+    WebhookOutbox.objects.create(
+        merchant=merchant,
+        event_type='payment.captured',
+        target_url='https://example.com/hook',
+        payload={'event': 'payment.captured'},
+        status=OutboxStatus.DELIVERED,
+    )
+    WebhookOutbox.objects.create(
+        merchant=merchant,
+        event_type='payment.initiated',
+        target_url='https://example.com/hook',
+        payload={'event': 'payment.initiated'},
+        status=OutboxStatus.FAILED,
+        last_error='HTTP 400: Invalid signature',
+    )
+
+    access = str(RefreshToken.for_user(merchant.user).access_token)
+    resp = api_client.get('/api/v1/merchants/webhooks/', HTTP_AUTHORIZATION=f'Bearer {access}')
+    assert resp.status_code == 200
+    assert resp.data['total'] == 2
+    assert resp.data['delivered'] == 1
+    assert resp.data['failed'] == 1
+    assert resp.data['delivery_rate'] == 50.0
+    assert len(resp.data['recent']) == 2

@@ -6,7 +6,7 @@ class DashboardApp {
         this.bindEvents();
 
         this.loadBalance();
-        this.loadProfileSummary();
+        this.loadWebhookSummary();
         this.loadPayments();
     }
 
@@ -27,6 +27,7 @@ class DashboardApp {
             webhookRateEl: document.getElementById('webhook-rate'),
             webhookStatusBadge: document.getElementById('webhook-status-badge'),
             webhookEndpointDisplay: document.getElementById('webhook-endpoint-display'),
+            webhookLastEvent: document.getElementById('webhook-last-event'),
             volumeChartEl: document.getElementById('volume-chart-container'),
             volumeLabelsEl: document.getElementById('volume-chart-labels'),
             exportBtn: document.getElementById('export-csv-btn'),
@@ -132,27 +133,58 @@ class DashboardApp {
         }
     }
 
-    async loadProfileSummary() {
+    async loadWebhookSummary() {
         try {
-            const profile = await SwiftPayAPI.request('/merchants/profile/');
-            const url = profile.webhook_url || '';
+            const summary = await SwiftPayAPI.request('/merchants/webhooks/');
+            const recent = summary.recent || [];
+            const latest = recent[0];
+            const endpoint = summary.configured_url || (latest ? latest.target_url : '');
+
             if (this.dom.webhookEndpointDisplay) {
-                this.dom.webhookEndpointDisplay.textContent = url || 'Not configured';
+                this.dom.webhookEndpointDisplay.textContent = endpoint || 'Not configured';
             }
+
             if (this.dom.webhookRateEl) {
-                this.dom.webhookRateEl.textContent = url ? 'Endpoint Active' : 'No Endpoint Set';
+                if (summary.delivery_rate !== null && summary.delivery_rate !== undefined) {
+                    this.dom.webhookRateEl.textContent = `${summary.delivery_rate}% (${summary.delivered}/${summary.delivered + summary.failed})`;
+                } else if (endpoint) {
+                    this.dom.webhookRateEl.textContent = 'No Dispatches Yet';
+                } else {
+                    this.dom.webhookRateEl.textContent = 'No Endpoint Set';
+                }
             }
+
+            if (this.dom.webhookLastEvent) {
+                if (!latest) {
+                    this.dom.webhookLastEvent.textContent = '—';
+                } else if (latest.last_error) {
+                    this.dom.webhookLastEvent.textContent = `${latest.event_type} · ${latest.status} (${latest.last_error})`;
+                    this.dom.webhookLastEvent.title = latest.last_error;
+                } else {
+                    this.dom.webhookLastEvent.textContent = `${latest.event_type} · ${latest.status}`;
+                }
+            }
+
             if (this.dom.webhookStatusBadge) {
-                if (url) {
+                if (summary.failed > 0 && summary.delivered === 0) {
+                    this.dom.webhookStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md';
+                    this.dom.webhookStatusBadge.textContent = 'Failed';
+                } else if (summary.delivered > 0 && summary.failed === 0) {
                     this.dom.webhookStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md';
-                    this.dom.webhookStatusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-on-tertiary-fixed-variant"></span>Configured';
+                    this.dom.webhookStatusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-on-tertiary-fixed-variant"></span>Healthy';
+                } else if (summary.failed > 0 && summary.delivered > 0) {
+                    this.dom.webhookStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md';
+                    this.dom.webhookStatusBadge.textContent = 'Partial';
+                } else if (endpoint) {
+                    this.dom.webhookStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md';
+                    this.dom.webhookStatusBadge.textContent = 'Configured';
                 } else {
                     this.dom.webhookStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md';
                     this.dom.webhookStatusBadge.textContent = 'Unconfigured';
                 }
             }
         } catch (err) {
-            console.error('Failed to load webhook profile summary:', err);
+            console.error('Failed to load webhook summary:', err);
         }
     }
 
