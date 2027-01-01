@@ -70,20 +70,7 @@ const Components = (() => {
         `;
 
         tr.children[2].appendChild(createStatusBadge(payment.status));
-        if (payment.status === 'CAPTURED') {
-            const btn = createSettleButton(payment.id, 'Settle', 'ml-2 px-2 py-0.5 rounded-lg border border-outline-variant text-primary-container hover:bg-surface-container-low font-label-md text-label-md transition-colors');
-            tr.children[2].appendChild(btn);
-        }
         return tr;
-    }
-
-    function createSettleButton(paymentId, label, className) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.settlePaymentId = paymentId;
-        btn.className = className;
-        btn.textContent = label;
-        return btn;
     }
 
     const LIFECYCLE_STEPS = ['INITIATED', 'AUTHORIZED', 'CAPTURED', 'SETTLED'];
@@ -182,13 +169,12 @@ const Components = (() => {
         if (payment.status === 'CAPTURED') {
             const actionBar = document.createElement('div');
             actionBar.className = 'flex justify-end pt-1';
-            actionBar.appendChild(
-                createSettleButton(
-                    payment.id,
-                    'Settle Payment',
-                    'px-3.5 py-2 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors'
-                )
-            );
+            const settleBtn = document.createElement('button');
+            settleBtn.type = 'button';
+            settleBtn.dataset.settlePaymentId = payment.id;
+            settleBtn.className = 'px-3.5 py-2 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors';
+            settleBtn.textContent = 'Settle Payment';
+            actionBar.appendChild(settleBtn);
             div.appendChild(actionBar);
         }
         const notice = createIdempotencyNotice(payment.idempotency_key);
