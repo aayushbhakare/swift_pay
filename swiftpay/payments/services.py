@@ -2,6 +2,7 @@ from decimal import Decimal
 from django.db import IntegrityError, transaction
 from swiftpay.merchants.models import Merchant, MerchantBalance
 from swiftpay.payments.models import Payment, PaymentStatus
+from swiftpay.webhooks.dispatcher import dispatch_webhook_outbox
 from swiftpay.webhooks.models import WebhookOutbox, OutboxStatus
 import uuid
 
@@ -54,6 +55,7 @@ def process_payment_creation(
                 },
                 status=OutboxStatus.PENDING
             )
+            transaction.on_commit(lambda oid=outbox_id: dispatch_webhook_outbox(oid))
 
             return payment
     except IntegrityError:
@@ -96,6 +98,7 @@ def process_payment_capture(payment: Payment):
             },
             status=OutboxStatus.PENDING
         )
+        transaction.on_commit(lambda oid=outbox_id: dispatch_webhook_outbox(oid))
 
         return payment
 
@@ -132,5 +135,6 @@ def process_payment_fail(payment: Payment, reason: str = "Failed"):
             },
             status=OutboxStatus.PENDING
         )
+        transaction.on_commit(lambda oid=outbox_id: dispatch_webhook_outbox(oid))
 
         return payment

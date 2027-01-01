@@ -109,3 +109,71 @@ def test_invalid_x_merchant_key_rejected(api_client, merchant_with_api_key):
     )
     assert resp_bad_secret.status_code in (401, 403)
     assert resp_key_id_only.status_code in (401, 403)
+
+
+@pytest.mark.django_db
+def test_create_payment_with_basic_auth_header(api_client, merchant_with_api_key):
+    import base64
+    merchant, key_id, key_secret = merchant_with_api_key
+    token = base64.b64encode(f'{key_id}:{key_secret}'.encode('utf-8')).decode('utf-8')
+    response = api_client.post(
+        '/api/v1/payments/',
+        data={'amount': '59000.00', 'currency': 'INR', 'webhook_url': 'https://example.com/webhooks/swiftpay/'},
+        format='json',
+        HTTP_AUTHORIZATION=f'Basic {token}',
+    )
+    assert response.status_code == 201
+    assert response.data['amount'] == '59000.00'
+    outbox = WebhookOutbox.objects.get(merchant=merchant)
+    assert outbox.target_url == 'https://example.com/webhooks/swiftpay/'
+
+
+@pytest.mark.django_db
+def test_webhook_dispatcher_signs_hmac_and_blocks_loopback(monkeypatch, settings, merchant_with_api_key):
+    import hashlib
+    import hmac
+    import json
+    from types import SimpleNamespace
+    from swiftpay.webhooks.dispatcher import dispatch_webhook_outbox
+    from swiftpay.webhooks.models import OutboxStatus
+
+    merchant, _, _ = merchant_with_api_key
+    settings.DEBUG = False
+    settings.SWIFTPAY_WEBHOOK_SECRET = 'shared_test_secret'
+
+    outbox = WebhookOutbox.objects.create(
+        merchant=merchant,
+        event_type='payment.captured',
+        target_url='https://example.com/api/webhooks/swiftpay/',
+        payload={'event': 'payment.captured', 'payment_id': 'abc', 'amount': '59000.00'},
+    )
+
+    captured = {}
+
+    def fake_post(url, data=None, headers=None, timeout=None):
+        captured['url'] = url
+        captured['data'] = data
+        captured['headers'] = headers
+        return SimpleNamespace(status_code=200, text='ok')
+
+    monkeypatch.setattr('swiftpay.webhooks.dispatcher.socket.getaddrinfo', lambda h, p: [(None, None, None, None, ('93.184.216.34', 0))])
+    monkeypatch.setattr('swiftpay.webhooks.dispatcher.requests.post', fake_post)
+
+    assert dispatch_webhook_outbox(outbox.id) is True
+    outbox.refresh_from_db()
+    assert outbox.status == OutboxStatus.DELIVERED
+    expected_sig = hmac.new(b'shared_test_secret', captured['data'], hashlib.sha256).hexdigest()
+    assert captured['headers']['X-SwiftPay-Signature'] == expected_sig
+    assert json.loads(captured['data'].decode('utf-8'))['event'] == 'payment.captured'
+
+    # SSRF check blocks loopback when DEBUG=False
+    bad_outbox = WebhookOutbox.objects.create(
+        merchant=merchant,
+        event_type='payment.captured',
+        target_url='http://127.0.0.1:8000/api/webhooks/swiftpay/',
+        payload={'event': 'payment.captured'},
+    )
+    monkeypatch.setattr('swiftpay.webhooks.dispatcher.socket.getaddrinfo', lambda h, p: [(None, None, None, None, ('127.0.0.1', 0))])
+    assert dispatch_webhook_outbox(bad_outbox.id) is False
+    bad_outbox.refresh_from_db()
+    assert bad_outbox.status == OutboxStatus.FAILED
